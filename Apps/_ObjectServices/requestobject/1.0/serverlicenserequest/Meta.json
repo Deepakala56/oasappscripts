@@ -1,0 +1,58 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "serverlicenserequest",
+      "qualifiedName" : "oas.serverlicenserequest",
+      "metadataformatterobject" : "{\"displayName\":\"serverlicenserequest\",\"qualifiedName\":\"oas.serverlicenserequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"serverlicenserequest\",\"schemaName\":\"oas\",\"tableName\":\"serverlicenserequest\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "serverlicenserequest",
+      "qualifiedName" : "oas.serverlicenserequest",
+      "metadataformatterobject" : "{\"displayName\":\"serverlicenserequest\",\"qualifiedName\":\"oas.serverlicenserequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"serverlicenserequest\",\"schemaName\":\"oas\",\"tableName\":\"serverlicenserequest\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "currentgroupid",
+    "targetField" : "currentgroupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "applicationcode",
+    "targetField" : "applicationcode",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "accesstype",
+    "targetField" : "accesstype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "accessduration",
+    "targetField" : "accessduration",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "applicationtype",
+    "targetField" : "applicationtype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "applicationname",
+    "targetField" : "applicationname",
+    "type" : "request_response"
+  } ]
+}

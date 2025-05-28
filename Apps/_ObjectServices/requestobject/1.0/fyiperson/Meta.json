@@ -1,0 +1,62 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "fyiperson",
+      "qualifiedName" : "oas.fyiperson",
+      "metadataformatterobject" : "{\"displayName\":\"fyiperson\",\"qualifiedName\":\"oas.fyiperson\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"fyiperson\",\"schemaName\":\"oas\",\"tableName\":\"fyiperson\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "fyiperson",
+      "qualifiedName" : "oas.fyiperson",
+      "metadataformatterobject" : "{\"displayName\":\"fyiperson\",\"qualifiedName\":\"oas.fyiperson\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"fyiperson\",\"schemaName\":\"oas\",\"tableName\":\"fyiperson\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "toid",
+    "targetField" : "toid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fyiid",
+    "targetField" : "fyiid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "toname",
+    "targetField" : "toname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptid",
+    "targetField" : "deptid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptname",
+    "targetField" : "deptname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

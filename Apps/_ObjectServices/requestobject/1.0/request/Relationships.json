@@ -1,0 +1,289 @@
+[ {
+  "sourceObject" : "request",
+  "targetObject" : "approvar",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "08b22fc5-88cb-4fca-af64-6c7a9b3f6e2f"
+  } ],
+  "name" : "request_approvar",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "attachment",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "6fa9ade0-4a17-466f-babb-8fbb82bcd4fe"
+  } ],
+  "name" : "request_attachment",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "axismessengerrequest",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "ee2bc41b-b05f-4a4d-864d-4f3fb099551e"
+  } ],
+  "name" : "request_axismessengerrequest",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "cbo",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "f87adf69-291a-40ca-b1f2-56ff63da083f"
+  } ],
+  "name" : "request_cbo",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "cboreferencedoc",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "ad918c73-6272-46f1-8e98-f5e94b84687e"
+  } ],
+  "name" : "request_cboreferencedoc",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "cloudrequests",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "f9ab000f-0697-4255-861a-f205dfa4816b"
+  } ],
+  "name" : "request_cloudrequests",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "devoprequests",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "e8bdadeb-24dc-4e84-9931-35fda0a9468a"
+  } ],
+  "name" : "request_devoprequests",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "devopsusers",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "1dbf0b20-688e-4d68-b87d-a2ac4f0e2965"
+  } ],
+  "name" : "request_devopsusers",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "enduserlicensedetails",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "03441777-9347-4abe-a776-54e7fcc3663e"
+  } ],
+  "name" : "request_enduserlicensedetails",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "enduserlicenserequest",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "2cb7c34d-d474-4dbb-9229-09c5f8f1e30c"
+  } ],
+  "name" : "request_enduserlicenserequest",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "financial",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "b4f802fb-0e47-4c24-b917-078b3729b3f4"
+  } ],
+  "name" : "request_financial",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "fyi",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "e153479e-9765-4374-b2f1-0d5df6ea16f5"
+  } ],
+  "name" : "request_fyi",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "fyiperson",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "37641545-bc59-42fa-9e8d-f39dde606fad"
+  } ],
+  "name" : "request_fyiperson",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "fyiremarks",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "00c060f0-93a5-479e-a5d2-c5948a4fad24"
+  } ],
+  "name" : "request_fyiremarks",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "groupapprovers",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "88601fc8-0c9a-4001-8597-4aa35e5b5dc4"
+  } ],
+  "name" : "request_groupapprovers",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "history",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "f6dfbb84-fb7e-45d3-a81b-28320f4e6a53"
+  } ],
+  "name" : "request_history",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "infradetails",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "70d497f3-e1eb-4b71-b071-c0bf7bdd15cf"
+  } ],
+  "name" : "request_infradetails",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "infrarequest",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "67218016-b309-4a51-9ede-9eabd426c553"
+  } ],
+  "name" : "request_infrarequest",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "projectattachment",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "6e006008-88ae-4317-82f9-f9d62c0b2112"
+  } ],
+  "name" : "request_projectattachment",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "requestdetails",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "104dbb6f-b9db-464d-9942-b341ea81a04d"
+  } ],
+  "name" : "request_requestdetails",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "serverlicensedetails",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "d30d5eac-4265-452d-b24d-354498f5cfaa"
+  } ],
+  "name" : "request_serverlicensedetails",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "serverlicenserequest",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "c200adb5-f2c9-4929-99b5-d87530e6ae1d"
+  } ],
+  "name" : "request_serverlicenserequest",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "slbc",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "b67f1e81-66af-4fe4-884c-518930c18727"
+  } ],
+  "name" : "request_slbc",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+}, {
+  "sourceObject" : "request",
+  "targetObject" : "useraccessrequest",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "requestid",
+    "etag" : "fd75fae0-1389-4f37-8b13-6733cee5bb74"
+  } ],
+  "name" : "request_useraccessrequest",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : true
+} ]

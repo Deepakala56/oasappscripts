@@ -1,0 +1,82 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "history",
+      "qualifiedName" : "oas.history",
+      "metadataformatterobject" : "{\"displayName\":\"history\",\"qualifiedName\":\"oas.history\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"history\",\"schemaName\":\"oas\",\"tableName\":\"history\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "history",
+      "qualifiedName" : "oas.history",
+      "metadataformatterobject" : "{\"displayName\":\"history\",\"qualifiedName\":\"oas.history\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"history\",\"schemaName\":\"oas\",\"tableName\":\"history\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "toid",
+    "targetField" : "toid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "tostatus",
+    "targetField" : "tostatus",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "newid",
+    "targetField" : "newid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "toname",
+    "targetField" : "toname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ip",
+    "targetField" : "ip",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fromstatus",
+    "targetField" : "fromstatus",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "newname",
+    "targetField" : "newname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fromid",
+    "targetField" : "fromid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fromname",
+    "targetField" : "fromname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "remarks",
+    "targetField" : "remarks",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

@@ -1,0 +1,62 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "applicationdetails",
+      "qualifiedName" : "oas.applicationdetails",
+      "metadataformatterobject" : "{\"displayName\":\"applicationdetails\",\"qualifiedName\":\"oas.applicationdetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"applicationdetails\",\"schemaName\":\"oas\",\"tableName\":\"applicationdetails\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "applicationdetails",
+      "qualifiedName" : "oas.applicationdetails",
+      "metadataformatterobject" : "{\"displayName\":\"applicationdetails\",\"qualifiedName\":\"oas.applicationdetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"applicationdetails\",\"schemaName\":\"oas\",\"tableName\":\"applicationdetails\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "projectcategory",
+    "targetField" : "projectcategory",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "projectname",
+    "targetField" : "projectname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "groupdept",
+    "targetField" : "groupdept",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "projectcode",
+    "targetField" : "projectcode",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "projectinitdate",
+    "targetField" : "projectinitdate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "rmname",
+    "targetField" : "rmname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

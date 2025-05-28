@@ -1,0 +1,45 @@
+{
+  "subType" : "customapp",
+  "description" : "axisoas",
+  "version" : "1.0",
+  "intSvcs" : [ {
+    "name" : "axisoasJavaServices",
+    "version" : "1.0",
+    "etag" : "25a03f24-fd72-4c3d-a3af-4794564fa2eb"
+  }, {
+    "name" : "miscellaneousservice",
+    "version" : "1.0",
+    "etag" : "df88498d-efe9-4386-a1ac-9697443a9df1"
+  }, {
+    "name" : "requestServices",
+    "version" : "1.0",
+    "etag" : "123e9409-28a7-420e-8517-bcc5b96de189"
+  }, {
+    "name" : "sequenceservice",
+    "version" : "1.0",
+    "etag" : "6af35d26-c411-4f7a-9805-bd87d48813f6"
+  }, {
+    "name" : "usersearchseravice",
+    "version" : "1.0",
+    "etag" : "b12623ba-4e50-4ad3-ae74-4a5b1c66ca3f"
+  } ],
+  "orchSvcs" : [ {
+    "name" : "axisOasOrchService",
+    "version" : "1.0",
+    "etag" : "bacbdca3-6919-414b-810e-39d90a038ac0"
+  } ],
+  "objectSvcs" : [ {
+    "name" : "requestobject",
+    "version" : "1.0",
+    "etag" : "259ba277-1359-43d4-bbef-5bc096c37082"
+  }, {
+    "name" : "userobject",
+    "version" : "1.0",
+    "etag" : "347a3c44-7f67-494e-af8d-980705e349f2"
+  }, {
+    "name" : "usersearchobject",
+    "version" : "1.0",
+    "etag" : "d24e40a5-f26a-40e1-a69f-29b64c601555"
+  } ],
+  "identitySvcConf" : "{\"session_idle_timeout_mins\":30,\"session_max_duration_mins\":360,\"show_security_attributes\":false,\"is_integrity_enabled\":false,\"auto_extend\":true,\"integrity_key_type\":\"custom\",\"integrity_key\":\"\"}"
+}

@@ -1,0 +1,90 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "infrarequest",
+      "qualifiedName" : "oas.infrarequest",
+      "metadataformatterobject" : "{\"displayName\":\"infrarequest\",\"qualifiedName\":\"oas.infrarequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"infrarequest\",\"schemaName\":\"oas\",\"tableName\":\"infrarequest\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "infrarequest",
+      "qualifiedName" : "oas.infrarequest",
+      "metadataformatterobject" : "{\"displayName\":\"infrarequest\",\"qualifiedName\":\"oas.infrarequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"infrarequest\",\"schemaName\":\"oas\",\"tableName\":\"infrarequest\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "useraccept",
+    "targetField" : "useraccept",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentgroupid",
+    "targetField" : "currentgroupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "temporaryenddate",
+    "targetField" : "temporaryenddate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "applicationname",
+    "targetField" : "applicationname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "groupdeptname",
+    "targetField" : "groupdeptname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "applicationcode",
+    "targetField" : "applicationcode",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requesttype",
+    "targetField" : "requesttype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "environment",
+    "targetField" : "environment",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "userconfirmation",
+    "targetField" : "userconfirmation",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "vendor",
+    "targetField" : "vendor",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "applicationcategory",
+    "targetField" : "applicationcategory",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "projectinitdate",
+    "targetField" : "projectinitdate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "rmname",
+    "targetField" : "rmname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requesttimeline",
+    "targetField" : "requesttimeline",
+    "type" : "request_response"
+  } ]
+}

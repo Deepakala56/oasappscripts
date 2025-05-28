@@ -1,0 +1,70 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "cbo",
+      "qualifiedName" : "oas.cbo",
+      "metadataformatterobject" : "{\"displayName\":\"cbo\",\"qualifiedName\":\"oas.cbo\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cbo\",\"schemaName\":\"oas\",\"tableName\":\"cbo\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "cbo",
+      "qualifiedName" : "oas.cbo",
+      "metadataformatterobject" : "{\"displayName\":\"cbo\",\"qualifiedName\":\"oas.cbo\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cbo\",\"schemaName\":\"oas\",\"tableName\":\"cbo\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "matrixflag",
+    "targetField" : "matrixflag",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "unitname",
+    "targetField" : "unitname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "customerid",
+    "targetField" : "customerid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "borrowername",
+    "targetField" : "borrowername",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "id",
+    "targetField" : "id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "workid",
+    "targetField" : "workid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "quarter",
+    "targetField" : "quarter",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "salesvalue",
+    "targetField" : "salesvalue",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

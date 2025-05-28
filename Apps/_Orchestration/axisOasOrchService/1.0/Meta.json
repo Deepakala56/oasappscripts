@@ -1,0 +1,9 @@
+{
+  "serviceType" : "orchestration",
+  "jars" : [ {
+    "name" : "axisoas.jar",
+    "type" : "jar"
+  } ],
+  "empty" : true,
+  "mapType" : "java.util.HashMap"
+}

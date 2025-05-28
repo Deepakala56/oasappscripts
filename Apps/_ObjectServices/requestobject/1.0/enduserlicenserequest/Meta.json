@@ -1,0 +1,66 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "enduserlicenserequest",
+      "qualifiedName" : "oas.enduserlicenserequest",
+      "metadataformatterobject" : "{\"displayName\":\"enduserlicenserequest\",\"qualifiedName\":\"oas.enduserlicenserequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"enduserlicenserequest\",\"schemaName\":\"oas\",\"tableName\":\"enduserlicenserequest\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "enduserlicenserequest",
+      "qualifiedName" : "oas.enduserlicenserequest",
+      "metadataformatterobject" : "{\"displayName\":\"enduserlicenserequest\",\"qualifiedName\":\"oas.enduserlicenserequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"enduserlicenserequest\",\"schemaName\":\"oas\",\"tableName\":\"enduserlicenserequest\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "hostname",
+    "targetField" : "hostname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Ipaddress",
+    "targetField" : "Ipaddress",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "software",
+    "targetField" : "software",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "userdepartment",
+    "targetField" : "userdepartment",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "userid",
+    "targetField" : "userid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "unitprice",
+    "targetField" : "unitprice",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "licensedate",
+    "targetField" : "licensedate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "username",
+    "targetField" : "username",
+    "type" : "request_response"
+  } ]
+}

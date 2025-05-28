@@ -1,0 +1,42 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "status",
+      "qualifiedName" : "oas.status",
+      "metadataformatterobject" : "{\"displayName\":\"status\",\"qualifiedName\":\"oas.status\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"status\",\"schemaName\":\"oas\",\"tableName\":\"status\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "status",
+      "qualifiedName" : "oas.status",
+      "metadataformatterobject" : "{\"displayName\":\"status\",\"qualifiedName\":\"oas.status\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"status\",\"schemaName\":\"oas\",\"tableName\":\"status\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "description",
+    "targetField" : "description",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

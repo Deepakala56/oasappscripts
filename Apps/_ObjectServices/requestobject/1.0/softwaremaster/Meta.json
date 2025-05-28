@@ -1,0 +1,50 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "softwaremaster",
+      "qualifiedName" : "oas.softwaremaster",
+      "metadataformatterobject" : "{\"displayName\":\"softwaremaster\",\"qualifiedName\":\"oas.softwaremaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"softwaremaster\",\"schemaName\":\"oas\",\"tableName\":\"softwaremaster\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "softwaremaster",
+      "qualifiedName" : "oas.softwaremaster",
+      "metadataformatterobject" : "{\"displayName\":\"softwaremaster\",\"qualifiedName\":\"oas.softwaremaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"softwaremaster\",\"schemaName\":\"oas\",\"tableName\":\"softwaremaster\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "modifiedby",
+    "targetField" : "modifiedby",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "softwarename",
+    "targetField" : "softwarename",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "unitprice",
+    "targetField" : "unitprice",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

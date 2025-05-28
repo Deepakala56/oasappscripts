@@ -1,0 +1,46 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "submemotype",
+      "qualifiedName" : "oas.submemotype",
+      "metadataformatterobject" : "{\"displayName\":\"submemotype\",\"qualifiedName\":\"oas.submemotype\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"submemotype\",\"schemaName\":\"oas\",\"tableName\":\"submemotype\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "submemotype",
+      "qualifiedName" : "oas.submemotype",
+      "metadataformatterobject" : "{\"displayName\":\"submemotype\",\"qualifiedName\":\"oas.submemotype\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"submemotype\",\"schemaName\":\"oas\",\"tableName\":\"submemotype\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "memoname",
+    "targetField" : "memoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "memoid",
+    "targetField" : "memoid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "id",
+    "targetField" : "id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

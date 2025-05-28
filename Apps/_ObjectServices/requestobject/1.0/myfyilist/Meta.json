@@ -1,0 +1,71 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "myfyilist",
+      "qualifiedName" : "oas.myfyilist",
+      "metadataformatterobject" : "{\"displayName\":\"myfyilist\",\"qualifiedName\":\"oas.myfyilist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"myfyilist\",\"schemaName\":\"oas\",\"tableName\":\"myfyilist\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "myfyilist",
+      "qualifiedName" : "oas.myfyilist",
+      "metadataformatterobject" : "{\"displayName\":\"myfyilist\",\"qualifiedName\":\"oas.myfyilist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"myfyilist\",\"schemaName\":\"oas\",\"tableName\":\"myfyilist\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "memoname",
+    "targetField" : "memoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentuser",
+    "targetField" : "currentuser",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentuserstatus",
+    "targetField" : "currentuserstatus",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fyiId",
+    "targetField" : "fyiId",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "subject",
+    "targetField" : "subject",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "assigneddate",
+    "targetField" : "assigneddate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatorid",
+    "targetField" : "initiatorid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "axisrequestid",
+    "targetField" : "axisrequestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fromid",
+    "targetField" : "fromid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "reqid",
+    "targetField" : "reqid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentusername",
+    "targetField" : "currentusername",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "status",
+    "targetField" : "status",
+    "type" : "request_response"
+  } ]
+}

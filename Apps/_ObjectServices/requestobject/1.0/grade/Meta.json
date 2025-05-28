@@ -1,0 +1,34 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "grade",
+      "qualifiedName" : "oas.grade",
+      "metadataformatterobject" : "{\"displayName\":\"grade\",\"qualifiedName\":\"oas.grade\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"grade\",\"schemaName\":\"oas\",\"tableName\":\"grade\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "grade",
+      "qualifiedName" : "oas.grade",
+      "metadataformatterobject" : "{\"displayName\":\"grade\",\"qualifiedName\":\"oas.grade\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"grade\",\"schemaName\":\"oas\",\"tableName\":\"grade\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "Grade_Code",
+    "targetField" : "Grade_Code",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Grade",
+    "targetField" : "Grade",
+    "type" : "request_response"
+  } ]
+}

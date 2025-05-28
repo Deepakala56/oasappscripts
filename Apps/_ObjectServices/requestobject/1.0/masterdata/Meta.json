@@ -1,0 +1,38 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "masterdata",
+      "qualifiedName" : "oas.masterdata",
+      "metadataformatterobject" : "{\"displayName\":\"masterdata\",\"qualifiedName\":\"oas.masterdata\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"masterdata\",\"schemaName\":\"oas\",\"tableName\":\"masterdata\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "masterdata",
+      "qualifiedName" : "oas.masterdata",
+      "metadataformatterobject" : "{\"displayName\":\"masterdata\",\"qualifiedName\":\"oas.masterdata\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"masterdata\",\"schemaName\":\"oas\",\"tableName\":\"masterdata\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "categoryname",
+    "targetField" : "categoryname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "categoryvalue",
+    "targetField" : "categoryvalue",
+    "type" : "request_response"
+  } ]
+}

@@ -1,0 +1,90 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "groupapprovers",
+      "qualifiedName" : "oas.groupapprovers",
+      "metadataformatterobject" : "{\"displayName\":\"groupapprovers\",\"qualifiedName\":\"oas.groupapprovers\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"groupapprovers\",\"schemaName\":\"oas\",\"tableName\":\"groupapprovers\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "groupapprovers",
+      "qualifiedName" : "oas.groupapprovers",
+      "metadataformatterobject" : "{\"displayName\":\"groupapprovers\",\"qualifiedName\":\"oas.groupapprovers\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"groupapprovers\",\"schemaName\":\"oas\",\"tableName\":\"groupapprovers\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "approvarid",
+    "targetField" : "approvarid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "groupid",
+    "targetField" : "groupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "sequenceid",
+    "targetField" : "sequenceid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "approvarname",
+    "targetField" : "approvarname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "completiondate",
+    "targetField" : "completiondate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "assigneddate",
+    "targetField" : "assigneddate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "domain",
+    "targetField" : "domain",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Grade_Code",
+    "targetField" : "Grade_Code",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "approvardeptid",
+    "targetField" : "approvardeptid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "approvardeptname",
+    "targetField" : "approvardeptname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "isskipped",
+    "targetField" : "isskipped",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "status",
+    "targetField" : "status",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

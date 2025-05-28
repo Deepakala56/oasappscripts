@@ -1,0 +1,20 @@
+{
+  "name" : "default",
+  "dataAdapterId" : "1",
+  "type" : "CustomDataAdapter",
+  "encryptSecureInfo" : false,
+  "config" : {
+    "authservicetype" : "IdentityProvider",
+    "jdbcClass" : "com.microsoft.sqlserver.jdbc.SQLServerDriver",
+    "jdbcUrl" : "jdbc:sqlserver://www.axisoasuat.com:1433;databaseName=axisoas;encrypt=false;",
+    "userId" : "sa",
+    "password" : "Hcl@1234",
+    "advancedSettings" : null,
+    "maxPoolSize" : null,
+    "connectionTimeout" : null
+  },
+  "apiThrottling" : {
+    "rateLimitPerIP" : "100"
+  },
+  "jsonpath" : false
+}

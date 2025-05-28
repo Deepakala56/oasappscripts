@@ -1,0 +1,58 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "cloudrequests",
+      "qualifiedName" : "oas.cloudrequests",
+      "metadataformatterobject" : "{\"displayName\":\"cloudrequests\",\"qualifiedName\":\"oas.cloudrequests\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cloudrequests\",\"schemaName\":\"oas\",\"tableName\":\"cloudrequests\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "cloudrequests",
+      "qualifiedName" : "oas.cloudrequests",
+      "metadataformatterobject" : "{\"displayName\":\"cloudrequests\",\"qualifiedName\":\"oas.cloudrequests\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cloudrequests\",\"schemaName\":\"oas\",\"tableName\":\"cloudrequests\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "currentgroupid",
+    "targetField" : "currentgroupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requesttype",
+    "targetField" : "requesttype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "portaltype",
+    "targetField" : "portaltype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "purpose",
+    "targetField" : "purpose",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "roles",
+    "targetField" : "roles",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "username",
+    "targetField" : "username",
+    "type" : "request_response"
+  } ]
+}

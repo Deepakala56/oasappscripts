@@ -1,0 +1,50 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "configurrationmaster",
+      "qualifiedName" : "oas.configurrationmaster",
+      "metadataformatterobject" : "{\"displayName\":\"configurrationmaster\",\"qualifiedName\":\"oas.configurrationmaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"configurrationmaster\",\"schemaName\":\"oas\",\"tableName\":\"configurrationmaster\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "configurrationmaster",
+      "qualifiedName" : "oas.configurrationmaster",
+      "metadataformatterobject" : "{\"displayName\":\"configurrationmaster\",\"qualifiedName\":\"oas.configurrationmaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"configurrationmaster\",\"schemaName\":\"oas\",\"tableName\":\"configurrationmaster\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "name",
+    "targetField" : "name",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "keyvalue",
+    "targetField" : "keyvalue",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "keyname",
+    "targetField" : "keyname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

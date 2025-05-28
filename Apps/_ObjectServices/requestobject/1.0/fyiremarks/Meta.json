@@ -1,0 +1,50 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "fyiremarks",
+      "qualifiedName" : "oas.fyiremarks",
+      "metadataformatterobject" : "{\"displayName\":\"fyiremarks\",\"qualifiedName\":\"oas.fyiremarks\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"fyiremarks\",\"schemaName\":\"oas\",\"tableName\":\"fyiremarks\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "fyiremarks",
+      "qualifiedName" : "oas.fyiremarks",
+      "metadataformatterobject" : "{\"displayName\":\"fyiremarks\",\"qualifiedName\":\"oas.fyiremarks\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"fyiremarks\",\"schemaName\":\"oas\",\"tableName\":\"fyiremarks\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fyipersoname",
+    "targetField" : "fyipersoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fyipersonid",
+    "targetField" : "fyipersonid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "remarks",
+    "targetField" : "remarks",
+    "type" : "request_response"
+  } ]
+}

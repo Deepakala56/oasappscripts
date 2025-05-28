@@ -1,0 +1,44 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "create" : "createMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "useractivity",
+      "qualifiedName" : "oas.useractivity",
+      "metadataformatterobject" : "{\"displayName\":\"useractivity\",\"qualifiedName\":\"oas.useractivity\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"useractivity\",\"schemaName\":\"oas\",\"tableName\":\"useractivity\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "useractivity",
+      "qualifiedName" : "oas.useractivity",
+      "metadataformatterobject" : "{\"displayName\":\"useractivity\",\"qualifiedName\":\"oas.useractivity\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"useractivity\",\"schemaName\":\"oas\",\"tableName\":\"useractivity\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "empname",
+    "targetField" : "empname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "activitydate",
+    "targetField" : "activitydate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "empnumber",
+    "targetField" : "empnumber",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "activityname",
+    "targetField" : "activityname",
+    "type" : "request_response"
+  } ]
+}

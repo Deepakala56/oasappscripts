@@ -1,0 +1,42 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "filecontent",
+      "qualifiedName" : "oas.filecontent",
+      "metadataformatterobject" : "{\"displayName\":\"filecontent\",\"qualifiedName\":\"oas.filecontent\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"filecontent\",\"schemaName\":\"oas\",\"tableName\":\"filecontent\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "filecontent",
+      "qualifiedName" : "oas.filecontent",
+      "metadataformatterobject" : "{\"displayName\":\"filecontent\",\"qualifiedName\":\"oas.filecontent\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"filecontent\",\"schemaName\":\"oas\",\"tableName\":\"filecontent\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "filecontent",
+    "targetField" : "filecontent",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

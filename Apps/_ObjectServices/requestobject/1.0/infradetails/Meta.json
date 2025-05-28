@@ -1,0 +1,134 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "infradetails",
+      "qualifiedName" : "oas.infradetails",
+      "metadataformatterobject" : "{\"displayName\":\"infradetails\",\"qualifiedName\":\"oas.infradetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"infradetails\",\"schemaName\":\"oas\",\"tableName\":\"infradetails\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "infradetails",
+      "qualifiedName" : "oas.infradetails",
+      "metadataformatterobject" : "{\"displayName\":\"infradetails\",\"qualifiedName\":\"oas.infradetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"infradetails\",\"schemaName\":\"oas\",\"tableName\":\"infradetails\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "dbprovileges",
+    "targetField" : "dbprovileges",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "memory",
+    "targetField" : "memory",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "software",
+    "targetField" : "software",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "timezone",
+    "targetField" : "timezone",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "appdisk",
+    "targetField" : "appdisk",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "userid",
+    "targetField" : "userid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "appuser",
+    "targetField" : "appuser",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "dbcharacterset",
+    "targetField" : "dbcharacterset",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "hostname",
+    "targetField" : "hostname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "tier",
+    "targetField" : "tier",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "templatetype",
+    "targetField" : "templatetype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "dbusername",
+    "targetField" : "dbusername",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "licensename",
+    "targetField" : "licensename",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "servermetric",
+    "targetField" : "servermetric",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "templatename",
+    "targetField" : "templatename",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deployment",
+    "targetField" : "deployment",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "expensecategory",
+    "targetField" : "expensecategory",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "quantity",
+    "targetField" : "quantity",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "os",
+    "targetField" : "os",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ip",
+    "targetField" : "ip",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "usertype",
+    "targetField" : "usertype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "core",
+    "targetField" : "core",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "databasename",
+    "targetField" : "databasename",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "nationalcharacterset",
+    "targetField" : "nationalcharacterset",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "rmname",
+    "targetField" : "rmname",
+    "type" : "request_response"
+  } ]
+}

@@ -1,0 +1,38 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "usersaccessmaster",
+      "qualifiedName" : "oas.usersaccessmaster",
+      "metadataformatterobject" : "{\"displayName\":\"usersaccessmaster\",\"qualifiedName\":\"oas.usersaccessmaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"usersaccessmaster\",\"schemaName\":\"oas\",\"tableName\":\"usersaccessmaster\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "usersaccessmaster",
+      "qualifiedName" : "oas.usersaccessmaster",
+      "metadataformatterobject" : "{\"displayName\":\"usersaccessmaster\",\"qualifiedName\":\"oas.usersaccessmaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"usersaccessmaster\",\"schemaName\":\"oas\",\"tableName\":\"usersaccessmaster\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "type",
+    "targetField" : "type",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "employeeid",
+    "targetField" : "employeeid",
+    "type" : "request_response"
+  } ]
+}

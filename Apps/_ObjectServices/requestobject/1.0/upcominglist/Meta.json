@@ -1,0 +1,59 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "upcominglist",
+      "qualifiedName" : "oas.upcominglist",
+      "metadataformatterobject" : "{\"displayName\":\"upcominglist\",\"qualifiedName\":\"oas.upcominglist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"upcominglist\",\"schemaName\":\"oas\",\"tableName\":\"upcominglist\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "upcominglist",
+      "qualifiedName" : "oas.upcominglist",
+      "metadataformatterobject" : "{\"displayName\":\"upcominglist\",\"qualifiedName\":\"oas.upcominglist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"upcominglist\",\"schemaName\":\"oas\",\"tableName\":\"upcominglist\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "memoname",
+    "targetField" : "memoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentuser",
+    "targetField" : "currentuser",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "approvarid",
+    "targetField" : "approvarid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "subject",
+    "targetField" : "subject",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "apprnames",
+    "targetField" : "apprnames",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatordept",
+    "targetField" : "initiatordept",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "axisrequestid",
+    "targetField" : "axisrequestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatorname",
+    "targetField" : "initiatorname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "id",
+    "targetField" : "id",
+    "type" : "request_response"
+  } ]
+}

@@ -1,0 +1,54 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "devoprequests",
+      "qualifiedName" : "oas.devoprequests",
+      "metadataformatterobject" : "{\"displayName\":\"devoprequests\",\"qualifiedName\":\"oas.devoprequests\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"devoprequests\",\"schemaName\":\"oas\",\"tableName\":\"devoprequests\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "devoprequests",
+      "qualifiedName" : "oas.devoprequests",
+      "metadataformatterobject" : "{\"displayName\":\"devoprequests\",\"qualifiedName\":\"oas.devoprequests\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"devoprequests\",\"schemaName\":\"oas\",\"tableName\":\"devoprequests\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "currentgroupid",
+    "targetField" : "currentgroupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "projectname",
+    "targetField" : "projectname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "purpose",
+    "targetField" : "purpose",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "toolname",
+    "targetField" : "toolname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "projecttype",
+    "targetField" : "projecttype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  } ]
+}

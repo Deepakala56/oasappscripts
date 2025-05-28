@@ -1,0 +1,74 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "financial",
+      "qualifiedName" : "oas.financial",
+      "metadataformatterobject" : "{\"displayName\":\"financial\",\"qualifiedName\":\"oas.financial\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"financial\",\"schemaName\":\"oas\",\"tableName\":\"financial\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "financial",
+      "qualifiedName" : "oas.financial",
+      "metadataformatterobject" : "{\"displayName\":\"financial\",\"qualifiedName\":\"oas.financial\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"financial\",\"schemaName\":\"oas\",\"tableName\":\"financial\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "staffaction",
+    "targetField" : "staffaction",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "opextotalamt",
+    "targetField" : "opextotalamt",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "rootcause",
+    "targetField" : "rootcause",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "capextotalamt",
+    "targetField" : "capextotalamt",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "opexdelegation",
+    "targetField" : "opexdelegation",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "capexdelegation",
+    "targetField" : "capexdelegation",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "id",
+    "targetField" : "id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "correctiveaction",
+    "targetField" : "correctiveaction",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "processlapses",
+    "targetField" : "processlapses",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

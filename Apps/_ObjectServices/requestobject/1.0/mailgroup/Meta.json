@@ -1,0 +1,42 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "mailgroup",
+      "qualifiedName" : "oas.mailgroup",
+      "metadataformatterobject" : "{\"displayName\":\"mailgroup\",\"qualifiedName\":\"oas.mailgroup\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"mailgroup\",\"schemaName\":\"oas\",\"tableName\":\"mailgroup\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "mailgroup",
+      "qualifiedName" : "oas.mailgroup",
+      "metadataformatterobject" : "{\"displayName\":\"mailgroup\",\"qualifiedName\":\"oas.mailgroup\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"mailgroup\",\"schemaName\":\"oas\",\"tableName\":\"mailgroup\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "mailtype",
+    "targetField" : "mailtype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "groupname",
+    "targetField" : "groupname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "employeeid",
+    "targetField" : "employeeid",
+    "type" : "request_response"
+  } ]
+}

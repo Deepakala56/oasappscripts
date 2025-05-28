@@ -1,0 +1,42 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "mailtemplate",
+      "qualifiedName" : "oas.mailtemplate",
+      "metadataformatterobject" : "{\"displayName\":\"mailtemplate\",\"qualifiedName\":\"oas.mailtemplate\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"mailtemplate\",\"schemaName\":\"oas\",\"tableName\":\"mailtemplate\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "mailtemplate",
+      "qualifiedName" : "oas.mailtemplate",
+      "metadataformatterobject" : "{\"displayName\":\"mailtemplate\",\"qualifiedName\":\"oas.mailtemplate\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"mailtemplate\",\"schemaName\":\"oas\",\"tableName\":\"mailtemplate\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "mailbody",
+    "targetField" : "mailbody",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "useraction",
+    "targetField" : "useraction",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "mailsubject",
+    "targetField" : "mailsubject",
+    "type" : "request_response"
+  } ]
+}

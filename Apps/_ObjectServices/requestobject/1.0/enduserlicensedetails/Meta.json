@@ -1,0 +1,46 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "enduserlicensedetails",
+      "qualifiedName" : "oas.enduserlicensedetails",
+      "metadataformatterobject" : "{\"displayName\":\"enduserlicensedetails\",\"qualifiedName\":\"oas.enduserlicensedetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"enduserlicensedetails\",\"schemaName\":\"oas\",\"tableName\":\"enduserlicensedetails\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "enduserlicensedetails",
+      "qualifiedName" : "oas.enduserlicensedetails",
+      "metadataformatterobject" : "{\"displayName\":\"enduserlicensedetails\",\"qualifiedName\":\"oas.enduserlicensedetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"enduserlicensedetails\",\"schemaName\":\"oas\",\"tableName\":\"enduserlicensedetails\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "currentgroupid",
+    "targetField" : "currentgroupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "costacceptance",
+    "targetField" : "costacceptance",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "totalprice",
+    "targetField" : "totalprice",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  } ]
+}

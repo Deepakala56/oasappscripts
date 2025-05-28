@@ -1,0 +1,131 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "groupapproverrejectedlist",
+      "qualifiedName" : "oas.groupapproverrejectedlist",
+      "metadataformatterobject" : "{\"displayName\":\"groupapproverrejectedlist\",\"qualifiedName\":\"oas.groupapproverrejectedlist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"groupapproverrejectedlist\",\"schemaName\":\"oas\",\"tableName\":\"groupapproverrejectedlist\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "groupapproverrejectedlist",
+      "qualifiedName" : "oas.groupapproverrejectedlist",
+      "metadataformatterobject" : "{\"displayName\":\"groupapproverrejectedlist\",\"qualifiedName\":\"oas.groupapproverrejectedlist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"groupapproverrejectedlist\",\"schemaName\":\"oas\",\"tableName\":\"groupapproverrejectedlist\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "memoname",
+    "targetField" : "memoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "submemoname",
+    "targetField" : "submemoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "approvarid",
+    "targetField" : "approvarid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentuserstatus",
+    "targetField" : "currentuserstatus",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "subject",
+    "targetField" : "subject",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "memotypeid",
+    "targetField" : "memotypeid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "description",
+    "targetField" : "description",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatordept",
+    "targetField" : "initiatordept",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatorid",
+    "targetField" : "initiatorid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requesttype",
+    "targetField" : "requesttype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "assigneddate",
+    "targetField" : "assigneddate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatorremarks",
+    "targetField" : "initiatorremarks",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentuser",
+    "targetField" : "currentuser",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "overallcompletiondate",
+    "targetField" : "overallcompletiondate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ip",
+    "targetField" : "ip",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "groupid",
+    "targetField" : "groupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "submemotypeid",
+    "targetField" : "submemotypeid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "approvarname",
+    "targetField" : "approvarname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentusername",
+    "targetField" : "currentusername",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "groupapproverstatus",
+    "targetField" : "groupapproverstatus",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatorname",
+    "targetField" : "initiatorname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "axisrequestid",
+    "targetField" : "axisrequestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "isskipped",
+    "targetField" : "isskipped",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "status",
+    "targetField" : "status",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

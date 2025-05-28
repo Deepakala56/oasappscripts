@@ -1,0 +1,82 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "attachment",
+      "qualifiedName" : "oas.attachment",
+      "metadataformatterobject" : "{\"displayName\":\"attachment\",\"qualifiedName\":\"oas.attachment\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"attachment\",\"schemaName\":\"oas\",\"tableName\":\"attachment\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "attachment",
+      "qualifiedName" : "oas.attachment",
+      "metadataformatterobject" : "{\"displayName\":\"attachment\",\"qualifiedName\":\"oas.attachment\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"attachment\",\"schemaName\":\"oas\",\"tableName\":\"attachment\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "filetype",
+    "targetField" : "filetype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ip",
+    "targetField" : "ip",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "contentid",
+    "targetField" : "contentid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "filesize",
+    "targetField" : "filesize",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "sequence",
+    "targetField" : "sequence",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "filename",
+    "targetField" : "filename",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "uploadedbyname",
+    "targetField" : "uploadedbyname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "filecontent",
+    "targetField" : "filecontent",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "axisrequestid",
+    "targetField" : "axisrequestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "uploadedby",
+    "targetField" : "uploadedby",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

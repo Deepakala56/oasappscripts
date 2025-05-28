@@ -1,0 +1,46 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "coremaster",
+      "qualifiedName" : "oas.coremaster",
+      "metadataformatterobject" : "{\"displayName\":\"coremaster\",\"qualifiedName\":\"oas.coremaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"coremaster\",\"schemaName\":\"oas\",\"tableName\":\"coremaster\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "coremaster",
+      "qualifiedName" : "oas.coremaster",
+      "metadataformatterobject" : "{\"displayName\":\"coremaster\",\"qualifiedName\":\"oas.coremaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"coremaster\",\"schemaName\":\"oas\",\"tableName\":\"coremaster\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "core",
+    "targetField" : "core",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "environment",
+    "targetField" : "environment",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "memorysize",
+    "targetField" : "memorysize",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "tier",
+    "targetField" : "tier",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  } ]
+}

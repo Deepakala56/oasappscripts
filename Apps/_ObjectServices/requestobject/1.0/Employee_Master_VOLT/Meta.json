@@ -1,0 +1,118 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "createBinary" : "createBinaryMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "getBinary" : "getBinaryMapping",
+    "delete" : "deleteMapping",
+    "updateBinary" : "updateBinaryMapping",
+    "deleteBinary" : "deleteBinaryMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "Employee_Master_VOLT",
+      "qualifiedName" : "oas.Employee_Master_VOLT",
+      "metadataformatterobject" : "{\"displayName\":\"Employee_Master_VOLT\",\"qualifiedName\":\"oas.Employee_Master_VOLT\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"Employee_Master_VOLT\",\"schemaName\":\"oas\",\"tableName\":\"Employee_Master_VOLT\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "Employee_Master_VOLT",
+      "qualifiedName" : "oas.Employee_Master_VOLT",
+      "metadataformatterobject" : "{\"displayName\":\"Employee_Master_VOLT\",\"qualifiedName\":\"oas.Employee_Master_VOLT\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"Employee_Master_VOLT\",\"schemaName\":\"oas\",\"tableName\":\"Employee_Master_VOLT\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "CREATED_BY",
+    "targetField" : "CREATED_BY",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Group_Flag",
+    "targetField" : "Group_Flag",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Job_Post",
+    "targetField" : "Job_Post",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "MODIFIED_BY",
+    "targetField" : "MODIFIED_BY",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ExistingUser",
+    "targetField" : "ExistingUser",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ip",
+    "targetField" : "ip",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ErrorMsg",
+    "targetField" : "ErrorMsg",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Display_Name",
+    "targetField" : "Display_Name",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Grade",
+    "targetField" : "Grade",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "FLAG",
+    "targetField" : "FLAG",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "MODIFIED_DATE",
+    "targetField" : "MODIFIED_DATE",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "OU_Flag",
+    "targetField" : "OU_Flag",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Department",
+    "targetField" : "Department",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "EMAIL_ADDRESS",
+    "targetField" : "EMAIL_ADDRESS",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "SUPER_EMPID",
+    "targetField" : "SUPER_EMPID",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "domain",
+    "targetField" : "domain",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "EMPLOYEE_NUMBER",
+    "targetField" : "EMPLOYEE_NUMBER",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Grade_Code",
+    "targetField" : "Grade_Code",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "CREATED_ON",
+    "targetField" : "CREATED_ON",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Manager_Flag",
+    "targetField" : "Manager_Flag",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "UserDetails_Flag",
+    "targetField" : "UserDetails_Flag",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  } ]
+}

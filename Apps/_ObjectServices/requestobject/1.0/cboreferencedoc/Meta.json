@@ -1,0 +1,50 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "cboreferencedoc",
+      "qualifiedName" : "oas.cboreferencedoc",
+      "metadataformatterobject" : "{\"displayName\":\"cboreferencedoc\",\"qualifiedName\":\"oas.cboreferencedoc\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cboreferencedoc\",\"schemaName\":\"oas\",\"tableName\":\"cboreferencedoc\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "cboreferencedoc",
+      "qualifiedName" : "oas.cboreferencedoc",
+      "metadataformatterobject" : "{\"displayName\":\"cboreferencedoc\",\"qualifiedName\":\"oas.cboreferencedoc\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cboreferencedoc\",\"schemaName\":\"oas\",\"tableName\":\"cboreferencedoc\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "documentrefid",
+    "targetField" : "documentrefid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "id",
+    "targetField" : "id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "isskipped",
+    "targetField" : "isskipped",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

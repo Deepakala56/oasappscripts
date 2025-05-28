@@ -1,0 +1,8 @@
+{
+  "filename": "axisoas.zip",
+  "channels": "responsive_web",
+  "upgradable": false,
+  "displayname": "AxisOasDev",
+  "description": "'Binary for axisoas'",
+  "version": "1.0.7"
+}

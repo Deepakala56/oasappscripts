@@ -1,0 +1,54 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "request_sequence",
+      "qualifiedName" : "oas.request_sequence",
+      "metadataformatterobject" : "{\"displayName\":\"request_sequence\",\"qualifiedName\":\"oas.request_sequence\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"request_sequence\",\"schemaName\":\"oas\",\"tableName\":\"request_sequence\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "request_sequence",
+      "qualifiedName" : "oas.request_sequence",
+      "metadataformatterobject" : "{\"displayName\":\"request_sequence\",\"qualifiedName\":\"oas.request_sequence\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"request_sequence\",\"schemaName\":\"oas\",\"tableName\":\"request_sequence\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "request_type",
+    "targetField" : "request_type",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "year",
+    "targetField" : "year",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "sequence_id",
+    "targetField" : "sequence_id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updated_by",
+    "targetField" : "updated_by",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "request_id",
+    "targetField" : "request_id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

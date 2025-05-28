@@ -1,0 +1,75 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "fyilist",
+      "qualifiedName" : "oas.fyilist",
+      "metadataformatterobject" : "{\"displayName\":\"fyilist\",\"qualifiedName\":\"oas.fyilist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"fyilist\",\"schemaName\":\"oas\",\"tableName\":\"fyilist\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "fyilist",
+      "qualifiedName" : "oas.fyilist",
+      "metadataformatterobject" : "{\"displayName\":\"fyilist\",\"qualifiedName\":\"oas.fyilist\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedView\",\"name\":\"fyilist\",\"schemaName\":\"oas\",\"tableName\":\"fyilist\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "memoname",
+    "targetField" : "memoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "toid",
+    "targetField" : "toid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentuser",
+    "targetField" : "currentuser",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentuserstatus",
+    "targetField" : "currentuserstatus",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fyiid",
+    "targetField" : "fyiid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "subject",
+    "targetField" : "subject",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "initiatorid",
+    "targetField" : "initiatorid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "reqid",
+    "targetField" : "reqid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentusername",
+    "targetField" : "currentusername",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "assigneddate",
+    "targetField" : "assigneddate",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "axisrequestid",
+    "targetField" : "axisrequestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "status",
+    "targetField" : "status",
+    "type" : "request_response"
+  } ]
+}

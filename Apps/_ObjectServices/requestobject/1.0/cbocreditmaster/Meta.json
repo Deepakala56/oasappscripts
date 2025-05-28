@@ -1,0 +1,50 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "cbocreditmaster",
+      "qualifiedName" : "oas.cbocreditmaster",
+      "metadataformatterobject" : "{\"displayName\":\"cbocreditmaster\",\"qualifiedName\":\"oas.cbocreditmaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cbocreditmaster\",\"schemaName\":\"oas\",\"tableName\":\"cbocreditmaster\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "cbocreditmaster",
+      "qualifiedName" : "oas.cbocreditmaster",
+      "metadataformatterobject" : "{\"displayName\":\"cbocreditmaster\",\"qualifiedName\":\"oas.cbocreditmaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"cbocreditmaster\",\"schemaName\":\"oas\",\"tableName\":\"cbocreditmaster\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "approverids",
+    "targetField" : "approverids",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "approvernames",
+    "targetField" : "approvernames",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "customerid",
+    "targetField" : "customerid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "id",
+    "targetField" : "id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

@@ -1,0 +1,13 @@
+[ {
+  "sourceObject" : "fyi",
+  "targetObject" : "fyiperson",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "fyiid",
+    "etag" : "72d36e7b-9ac2-451d-ab19-0d532109f661"
+  } ],
+  "name" : "fyi_fyiperson",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : false
+} ]

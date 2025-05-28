@@ -1,0 +1,94 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "fyi",
+      "qualifiedName" : "oas.fyi",
+      "metadataformatterobject" : "{\"displayName\":\"fyi\",\"qualifiedName\":\"oas.fyi\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"fyi\",\"schemaName\":\"oas\",\"tableName\":\"fyi\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "fyi",
+      "qualifiedName" : "oas.fyi",
+      "metadataformatterobject" : "{\"displayName\":\"fyi\",\"qualifiedName\":\"oas.fyi\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"fyi\",\"schemaName\":\"oas\",\"tableName\":\"fyi\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "memoname",
+    "targetField" : "memoname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "currentstatus",
+    "targetField" : "currentstatus",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "subject",
+    "targetField" : "subject",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestupdatedat",
+    "targetField" : "requestupdatedat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ip",
+    "targetField" : "ip",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "memotypeid",
+    "targetField" : "memotypeid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptid",
+    "targetField" : "deptid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fromid",
+    "targetField" : "fromid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "fromname",
+    "targetField" : "fromname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "referenceid",
+    "targetField" : "referenceid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptname",
+    "targetField" : "deptname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "pendingwith",
+    "targetField" : "pendingwith",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "remarks",
+    "targetField" : "remarks",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

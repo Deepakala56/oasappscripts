@@ -1,0 +1,50 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "tempfinancial",
+      "qualifiedName" : "oas.tempfinancial",
+      "metadataformatterobject" : "{\"displayName\":\"tempfinancial\",\"qualifiedName\":\"oas.tempfinancial\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"tempfinancial\",\"schemaName\":\"oas\",\"tableName\":\"tempfinancial\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "tempfinancial",
+      "qualifiedName" : "oas.tempfinancial",
+      "metadataformatterobject" : "{\"displayName\":\"tempfinancial\",\"qualifiedName\":\"oas.tempfinancial\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"tempfinancial\",\"schemaName\":\"oas\",\"tableName\":\"tempfinancial\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "unitname",
+    "targetField" : "unitname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "customerid",
+    "targetField" : "customerid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "borrowername",
+    "targetField" : "borrowername",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "id",
+    "targetField" : "id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

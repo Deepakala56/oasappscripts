@@ -1,0 +1,54 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "groupapprovermaster",
+      "qualifiedName" : "oas.groupapprovermaster",
+      "metadataformatterobject" : "{\"displayName\":\"groupapprovermaster\",\"qualifiedName\":\"oas.groupapprovermaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"groupapprovermaster\",\"schemaName\":\"oas\",\"tableName\":\"groupapprovermaster\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "groupapprovermaster",
+      "qualifiedName" : "oas.groupapprovermaster",
+      "metadataformatterobject" : "{\"displayName\":\"groupapprovermaster\",\"qualifiedName\":\"oas.groupapprovermaster\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"groupapprovermaster\",\"schemaName\":\"oas\",\"tableName\":\"groupapprovermaster\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "groupmail",
+    "targetField" : "groupmail",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "groupid",
+    "targetField" : "groupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "memotype",
+    "targetField" : "memotype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "employeeid",
+    "targetField" : "employeeid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "sequenceid",
+    "targetField" : "sequenceid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "actions",
+    "targetField" : "actions",
+    "type" : "request_response"
+  } ]
+}

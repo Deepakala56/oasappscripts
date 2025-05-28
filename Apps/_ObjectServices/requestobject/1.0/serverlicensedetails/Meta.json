@@ -1,0 +1,74 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "serverlicensedetails",
+      "qualifiedName" : "oas.serverlicensedetails",
+      "metadataformatterobject" : "{\"displayName\":\"serverlicensedetails\",\"qualifiedName\":\"oas.serverlicensedetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"serverlicensedetails\",\"schemaName\":\"oas\",\"tableName\":\"serverlicensedetails\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "serverlicensedetails",
+      "qualifiedName" : "oas.serverlicensedetails",
+      "metadataformatterobject" : "{\"displayName\":\"serverlicensedetails\",\"qualifiedName\":\"oas.serverlicensedetails\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"serverlicensedetails\",\"schemaName\":\"oas\",\"tableName\":\"serverlicensedetails\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "cpucore",
+    "targetField" : "cpucore",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "environment",
+    "targetField" : "environment",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "expensecategory",
+    "targetField" : "expensecategory",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "quantity",
+    "targetField" : "quantity",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "software",
+    "targetField" : "software",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "totalprice",
+    "targetField" : "totalprice",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "ip",
+    "targetField" : "ip",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "servermetric",
+    "targetField" : "servermetric",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "unitprice",
+    "targetField" : "unitprice",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deployment",
+    "targetField" : "deployment",
+    "type" : "request_response"
+  } ]
+}

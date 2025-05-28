@@ -1,0 +1,66 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "departmentvertical",
+      "qualifiedName" : "oas.departmentvertical",
+      "metadataformatterobject" : "{\"displayName\":\"departmentvertical\",\"qualifiedName\":\"oas.departmentvertical\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"departmentvertical\",\"schemaName\":\"oas\",\"tableName\":\"departmentvertical\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "departmentvertical",
+      "qualifiedName" : "oas.departmentvertical",
+      "metadataformatterobject" : "{\"displayName\":\"departmentvertical\",\"qualifiedName\":\"oas.departmentvertical\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"departmentvertical\",\"schemaName\":\"oas\",\"tableName\":\"departmentvertical\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "remainingquota",
+    "targetField" : "remainingquota",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "createdat",
+    "targetField" : "createdat",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptapprover",
+    "targetField" : "deptapprover",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptkey",
+    "targetField" : "deptkey",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "quota",
+    "targetField" : "quota",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptid",
+    "targetField" : "deptid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "designation",
+    "targetField" : "designation",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptname",
+    "targetField" : "deptname",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "updatedat",
+    "targetField" : "updatedat",
+    "type" : "request_response"
+  } ]
+}

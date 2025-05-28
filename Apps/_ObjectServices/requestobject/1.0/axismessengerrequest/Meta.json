@@ -1,0 +1,54 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "axismessengerrequest",
+      "qualifiedName" : "oas.axismessengerrequest",
+      "metadataformatterobject" : "{\"displayName\":\"axismessengerrequest\",\"qualifiedName\":\"oas.axismessengerrequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"axismessengerrequest\",\"schemaName\":\"oas\",\"tableName\":\"axismessengerrequest\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "axismessengerrequest",
+      "qualifiedName" : "oas.axismessengerrequest",
+      "metadataformatterobject" : "{\"displayName\":\"axismessengerrequest\",\"qualifiedName\":\"oas.axismessengerrequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"axismessengerrequest\",\"schemaName\":\"oas\",\"tableName\":\"axismessengerrequest\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "currentgroupid",
+    "targetField" : "currentgroupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestonquota",
+    "targetField" : "requestonquota",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "deptid",
+    "targetField" : "deptid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "mailto",
+    "targetField" : "mailto",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "mailfrom",
+    "targetField" : "mailfrom",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  } ]
+}

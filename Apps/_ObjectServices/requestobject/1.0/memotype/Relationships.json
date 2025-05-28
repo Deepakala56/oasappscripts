@@ -1,0 +1,13 @@
+[ {
+  "sourceObject" : "memotype",
+  "targetObject" : "submemotype",
+  "relationshipKeys" : [ {
+    "sourceField" : "Id",
+    "targetField" : "memoid",
+    "etag" : "49107b77-89e4-4149-93e8-90cf8e9ae50b"
+  } ],
+  "name" : "memotype_submemotype",
+  "type" : "OneToMany",
+  "custom" : false,
+  "cascadeDelete" : false
+} ]

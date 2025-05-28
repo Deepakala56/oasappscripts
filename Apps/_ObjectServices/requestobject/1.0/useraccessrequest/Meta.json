@@ -1,0 +1,78 @@
+{
+  "type" : "lob",
+  "custom" : false,
+  "junction" : false,
+  "customizable" : false,
+  "verbs" : {
+    "get" : "getMapping",
+    "update" : "updateMapping",
+    "create" : "createMapping",
+    "delete" : "deleteMapping"
+  },
+  "entityProperties" : {
+    "BatchMode" : "pagination",
+    "backendMeta" : {
+      "backendObjectName" : "useraccessrequest",
+      "qualifiedName" : "oas.useraccessrequest",
+      "metadataformatterobject" : "{\"displayName\":\"useraccessrequest\",\"qualifiedName\":\"oas.useraccessrequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"useraccessrequest\",\"schemaName\":\"oas\",\"tableName\":\"useraccessrequest\"}"
+    },
+    "designTimeBackendMeta" : {
+      "backendObjectName" : "useraccessrequest",
+      "qualifiedName" : "oas.useraccessrequest",
+      "metadataformatterobject" : "{\"displayName\":\"useraccessrequest\",\"qualifiedName\":\"oas.useraccessrequest\",\"entityType\":\"com.kony.rdbms.metadata.model.AnnotatedTable\",\"name\":\"useraccessrequest\",\"schemaName\":\"oas\",\"tableName\":\"useraccessrequest\"}"
+    }
+  },
+  "commonMappings" : [ {
+    "sourceFieldName" : "currentgroupid",
+    "targetField" : "currentgroupid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "activationyears",
+    "targetField" : "activationyears",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "accesstype",
+    "targetField" : "accesstype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "purpose",
+    "targetField" : "purpose",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "userrole",
+    "targetField" : "userrole",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "usercategory",
+    "targetField" : "usercategory",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "activationdays",
+    "targetField" : "activationdays",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "userid",
+    "targetField" : "userid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "businessunit",
+    "targetField" : "businessunit",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requesttype",
+    "targetField" : "requesttype",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "requestid",
+    "targetField" : "requestid",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "activationmonths",
+    "targetField" : "activationmonths",
+    "type" : "request_response"
+  }, {
+    "sourceFieldName" : "Id",
+    "targetField" : "Id",
+    "type" : "request_response"
+  } ]
+}
