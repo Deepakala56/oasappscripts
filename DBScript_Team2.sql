@@ -798,6 +798,7 @@ BEGIN
 END
 GO
 
+/*********************************************June 6th 2025************************************************************************/
 /*********************************************************************************************************************/
 
 UPDATE oas.groupapprovermaster
@@ -825,5 +826,465 @@ VALUES
 
 
 /*********************************************************************************************************************/
+UPDATE [oas].[masterdata]
+SET [categoryid] = [categoryname]
+WHERE [categoryid] IS NULL;
 /*********************************************************************************************************************/
+UPDATE [oas].[masterdata]
+SET [categoryid] = 'User Access Form'
+WHERE [categoryid]  LIKE '%UserAccess%';
+/*********************************************************************************************************************/
+
+UPDATE [oas].[masterdata]
+SET [categoryid] = 'Deviation'
+WHERE [categoryid]  LIKE '%deviation_%';
+
+/*********************************************************************************************************************/
+UPDATE [oas].[masterdata]
+SET [categoryid] = 'Infra Requisition'
+WHERE [categoryid]  LIKE 'Infra%';
+
+/*********************************************************************************************************************/
+
+UPDATE [oas].[departmentvertical]
+SET [deptkey] = [deptid]
+WHERE [deptkey]  IS NULL;
+
+UPDATE [oas].[departmentvertical]
+SET [designation] = 'VP'
+WHERE [designation]  IS NULL AND [deptid] = 'ISG';
+
+
+UPDATE [oas].[departmentvertical]
+SET [designation] = 'VC'
+WHERE [designation]  IS NULL AND [deptid] = 'ADS';
+
+UPDATE [oas].[departmentvertical]
+SET [designation] = 'AM'
+WHERE [designation]  IS NULL AND [deptid] = 'ASD';
+
+UPDATE [oas].[departmentvertical]
+SET [designation] = 'MGR'
+WHERE [designation]  IS NULL AND [deptid] = 'BSD';
+
+UPDATE [oas].[departmentvertical]
+SET [designation] = 'MGR'
+WHERE [designation]  IS NULL AND [deptid] = 'GSD';
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[groupapprovermaster](
+ [memotype], [groupid] ,[employeeid] ,[sequenceid]
+)
+VALUES
+( 
+  'cloudportalaccess','Cloud CoE Approver Team','100406','1'
+),
+( 
+  'cloudportalaccess','Cloud CoE Approver Team','100407','1'
+),
+( 
+  'cloudportalaccess','Cloud CoE Approver Team','100408','1'
+),
+( 
+  'cloudportalaccess','Cloud CoE Approver Team','100409','1'
+),
+( 
+  'cloudportalaccess','Cloud CoE Executor Team','100411','2'
+),
+( 
+  'cloudportalaccess','Cloud CoE Executor Team','100412','2'
+),
+( 
+  'cloudportalaccess','Cloud CoE Executor Team','100413','2'
+),
+( 
+  'cloudportalaccess','Cloud CoE Executor Team','100414','2'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Approver','100416','1'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Approver','100417','1'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Approver','100418','1'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Approver','100419','1'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Executor','100421','2'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Executor','100422','2'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Executor','100423','2'
+),
+( 
+  'devopstoolaccess','Dev Ops Tool CoE Team Executor','100424','2'
+);
+/*********************************************************************************************************************/
+/*
+ALTER TABLE [oas].[infratemplatedetails]
+ADD  [software]   VARCHAR (255)  NULL;
+
+ALTER TABLE [oas].[checkermaster]
+ADD  [memotype]   VARCHAR (50)  NULL;
+*/
+/*********************************************************************************************************************/
+
+
+
+INSERT INTO [oas].[roles](
+ [rolename] 
+)
+VALUES
+( 
+  'admin'
+),
+( 
+  'user'
+);
+
+/*********************************************************************************************************************/
+
+SELECT  * FROM [axisoas].[oas].[useractivity];
+
+SELECT  * FROM [axisoas].[oas].[userroles];
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[userroles](
+ [empnumber] ,[roleid] 
+)
+VALUES
+( 
+  '100200', '1'
+),
+( 
+  '100203', '1'
+),
+( 
+  '100207', '1'
+);
+
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[Employee_Master_VOLT] 
+(
+    [EMPLOYEE_NUMBER], 
+    [Display_Name], 
+    [Grade], 
+    [Grade_Code], 
+    [Department], 
+    [Job_Post], 
+    [EMAIL_ADDRESS],
+    [domain]
+)
+VALUES 
+/*******************************************EndUserLicense Employee Data****************************************************/
+
+('100302', 'EUL initiator1', 'EUL_AM', 'AM', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulinit1@hcl.com', 'AXISBANK'),
+('100303', 'EUL initiator2', 'EUL_AM', 'AM', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulinit2@hcl.com', 'AXISBANK'),
+
+('100304', 'EUL approver1', 'EUL_AM', 'AM', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulapprover1@hcl.com', 'AXISBANK'),
+('100305', 'EUL approver2', 'EUL_MGR', 'MGR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulapprover2@hcl.com', 'AXISBANK'),
+('100306', 'EUL approver3', 'EUL_VC', 'VC', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulapprover3@hcl.com', 'AXISBANK'),
+('100307', 'EUL approver4', 'EUL_MGR', 'MGR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulapprover4@hcl.com', 'AXISBANK'),
+('100308', 'EUL approver5', 'EUL_VC', 'VC', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulapprover5@hcl.com', 'AXISBANK'),
+('100309', 'EUL approver6', 'EUL_AM', 'AM', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'eulapprover6@hcl.com', 'AXISBANK');
+
+
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[groupapprovers]
+ADD [email] VARCHAR (500) NULL;
+/*********************************************************************************************************************/
+ALTER TABLE [oas].[approvar]
+ADD [email] VARCHAR (500) NULL;
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE VIEW [oas].[groupapproverpendinglist] AS
+SELECT request.*, groupmaster.employeeid
+FROM [oas].[request] AS request
+JOIN [oas].[groupapprovermaster] AS groupmaster
+    ON request.currentusername = groupmaster.groupid
+WHERE request.[status] != 4 
+  AND request.currentuserstatus = 4 
+  AND request.requesttype = 'request'
+GO
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ 
+ALTER FUNCTION [oas].[getcount]
+(
+    @input VARCHAR(255)
+)
+RETURNS @result TABLE (functionality varchar(20), count INT)
+AS
+BEGIN
+ 
+    DECLARE @fyicount INT = 0
+    DECLARE @upcomingcount INT = 0
+    DECLARE @pendingcount INT = 0
+    DECLARE @querycount INT = 0
+    DECLARE @pendinggroupapproverscount INT = 0
+ 
+    select @fyicount=count(*) from oas.fyilist where toid=@input
+    select @querycount=count(*) from oas.querylist where currentuser=@input
+    select @pendingcount=count(*) from oas.request where currentuser=@input and status in (1,9,71) and currentuserstatus!=4
+    select @upcomingcount=count(*) from oas.upcominglist where approvarid=@input
+    select @pendinggroupapproverscount=count(*) from oas.groupapproverpendinglist where employeeid = @input
+ 
+    INSERT INTO @result
+    VALUES ('Pending',@pendingcount+@pendinggroupapproverscount);
+    INSERT INTO @result
+    VALUES ('Upcoming',@upcomingcount);
+    INSERT INTO @result
+    VALUES ('Queried',@querycount);
+    INSERT INTO @result
+    VALUES ('FYI',@fyicount);
+ 
+    RETURN
+END
+GO
+
+/*********************************************Team1 Advanced Search************************************************************************/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ 
+CREATE FUNCTION [oas].[advancedsearch]
+ 
+(
+ @loguserp VARCHAR(255),
+ @memotypep VARCHAR(2),
+ @rolep varchar(10),
+ @fromdatep VARCHAR(20),
+ @todatep VARCHAR(20),
+ @filterp varchar(10),
+ @filterconditionp varchar(100)
+)
+ returns @result TABLE (
+    
+    [Id] [int]  NOT NULL,
+    [initiatorid] [int] NULL,
+    [initiatorname] [varchar](255) NULL,
+    [description] [text] NULL,
+    [initiatorremarks] [text] NULL,
+    [requesttype] [varchar](10) NULL,
+    [subject] [varchar](5000) NULL,
+    [memotypeid] [int] NULL,
+    [submemotypeid] [int] NULL,
+    [memoname] [varchar](255) NULL,
+    [submemoname] [varchar](255) NULL,
+    [initiatordept] [varchar](255) NULL,
+    [axisrequestid] [varchar](255) NULL,
+    [status] [int] NULL,
+    [ip] [varchar](50) NULL,
+    [currentuser] [varchar](255) NULL,
+    [currentuserstatus] [int] NULL,
+    [createdat] [datetime] NOT NULL,
+    [updatedat] [datetime] NOT NULL,
+    [assigneddate] [datetime] NULL,
+    [overallcompletiondate] [datetime] NULL,
+    [currentusername] [varchar](255) NULL,
+    flowtype varchar(10) 
+    ) 
+
+as
+BEGIN
+declare @existscondition nvarchar(max)='';
+declare @condition nvarchar(200)='';
+declare  @temp TABLE ([Id] [int]  NOT NULL,
+                    workflow varchar(10) );
+
+insert into @temp select id,'workflow' as flowtype from oas.request req  where initiatorid=@loguserp and requesttype='request' and req.memotypeid=@memotypep
+and  req.updatedat BETWEEN Cast( @fromdatep as datetime) and Cast( @todatep as datetime)
+UNION
+select req.id,'workflow' as flowtype from oas.request req where  requesttype='request' and req.memotypeid=@memotypep 
+and req.updatedat BETWEEN Cast( @fromdatep as datetime) and Cast( @todatep as datetime)
+and exists(
+    select id from oas.approvar app where app.approvarid=@loguserp and app.status in (4,5,90,94,91,1))
+UNION
+select req.id,'workflow' as flowtype from oas.request req where  requesttype='request' and req.memotypeid=@memotypep and 
+req.updatedat BETWEEN Cast( @fromdatep as datetime) and Cast( @todatep as datetime) and
+exists(
+    select id from oas.groupapprovers app where app.approvarid=@loguserp and app.status in (4,5,90,94,91,1)
+)
+UNION
+select req.id,'fyi' as flowtype from oas.request req where  requesttype='request' and req.memotypeid=@memotypep and 
+req.updatedat BETWEEN Cast( @fromdatep as datetime) and Cast( @todatep as datetime) and
+exists(
+select id from oas.fyiperson fyi where fyi.requestid=req.id and fyi.toid=@loguserp)
+
+if @filterp in ('oasnumber','subject','initiatedby')
+    begin
+    if @filterp ='oasnumber'
+          
+            insert into @result ([Id]
+            ,[initiatorid]
+            ,[initiatorname]
+            ,[description]
+            ,[initiatorremarks]
+            ,[requesttype]
+            ,[subject]
+            ,[memotypeid]
+            ,[submemotypeid]
+            ,[memoname]
+            ,[submemoname]
+            ,[initiatordept]
+            ,[axisrequestid]
+            ,[status]
+            ,[ip]
+            ,[currentuser]
+            ,[currentuserstatus]
+            ,[createdat]
+            ,[updatedat]
+            ,[assigneddate]
+            ,[overallcompletiondate]
+            ,[currentusername],flowtype) select req.*,t.workflow from oas.request req, @temp t where req.Id=t.id and req.axisrequestid like '%' + @filterconditionp + '%'
+        else if @filterp ='subject'
+          insert into @result ([Id]
+            ,[initiatorid]
+            ,[initiatorname]
+            ,[description]
+            ,[initiatorremarks]
+            ,[requesttype]
+            ,[subject]
+            ,[memotypeid]
+            ,[submemotypeid]
+            ,[memoname]
+            ,[submemoname]
+            ,[initiatordept]
+            ,[axisrequestid]
+            ,[status]
+            ,[ip]
+            ,[currentuser]
+            ,[currentuserstatus]
+            ,[createdat]
+            ,[updatedat]
+            ,[assigneddate]
+            ,[overallcompletiondate]
+            ,[currentusername],flowtype) select req.*,t.workflow from oas.request req, @temp t where req.Id=t.id and req.subject like '%' + @filterconditionp + '%'
+        else  if @filterp ='initiatedby'
+            insert into @result ([Id]
+            ,[initiatorid]
+            ,[initiatorname]
+            ,[description]
+            ,[initiatorremarks]
+            ,[requesttype]
+            ,[subject]
+            ,[memotypeid]
+            ,[submemotypeid]
+            ,[memoname]
+            ,[submemoname]
+            ,[initiatordept]
+            ,[axisrequestid]
+            ,[status]
+            ,[ip]
+            ,[currentuser]
+            ,[currentuserstatus]
+            ,[createdat]
+            ,[updatedat]
+            ,[assigneddate]
+            ,[overallcompletiondate]
+            ,[currentusername],flowtype) select req.*,t.workflow from oas.request req, @temp t where req.Id=t.id and req.initiatorid = cast( @filterconditionp as int)
+    end
+else if(@filterp='approvedby')
+    begin
+        insert into @result ([Id]
+            ,[initiatorid]
+            ,[initiatorname]
+            ,[description]
+            ,[initiatorremarks]
+            ,[requesttype]
+            ,[subject]
+            ,[memotypeid]
+            ,[submemotypeid]
+            ,[memoname]
+            ,[submemoname]
+            ,[initiatordept]
+            ,[axisrequestid]
+            ,[status]
+            ,[ip]
+            ,[currentuser]
+            ,[currentuserstatus]
+            ,[createdat]
+            ,[updatedat]
+            ,[assigneddate]
+            ,[overallcompletiondate]
+            ,[currentusername],flowtype) select req.*,t.workflow from oas.request req, @temp t where req.Id=t.id and exists ( select id from oas.approvar app where app.approvarid= cast( @filterconditionp as int) and app.status=4 
+        union 
+        select id from oas.groupapprovers app where app.approvarid= cast( @filterconditionp as int) and app.status=4
+        )
+   end;
+   RETURN
+END;
+GO
+
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[memotype] 
+(
+    [Id], 
+    [memoname], 
+    [submemoref]
+)
+VALUES 
+(
+    '3','Axis Messenger',  'axismessenger_submemo'
+),
+(
+    '8','CBO Monitoring',  ''
+),
+(
+    '11','Cloud Portal Access',  ''
+),
+(
+    '12','Dev Ops Tool Access',  ''
+),
+(
+    '17','Deviation',  'deviation_submemo'
+),
+(
+    '20','End User License',  'enduserlicense_submemo'
+),
+(
+    '2','Financial',  'financial_submemo'
+),
+(
+    '9','Infra Requisition',  ''
+),
+(
+    '1','Non - Financial',  'nonfinancial_submemo'
+),
+(
+    '5','Server License',  ''
+),
+(
+    '7','SLBC',  'slbc_submemo'
+),
+(
+    '21','User Access Form',  'useraccessform_submemo'
+);
+
+
 /*********************************************************************************************************************/
