@@ -1288,3 +1288,338 @@ VALUES
 
 
 /*********************************************************************************************************************/
+
+
+
+
+INSERT INTO [oas].[Employee_Master_VOLT] 
+(
+    [EMPLOYEE_NUMBER], 
+    [Display_Name], 
+    [Grade], 
+    [Grade_Code], 
+    [Department], 
+    [Job_Post], 
+    [EMAIL_ADDRESS],
+    [domain]
+)
+VALUES 
+/*******************************************EndUserLicense Employee Data****************************************************/
+('100310', 'Infra grpapr13', 'TAB', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp13@hcl.com', 'AXISBANK'),
+('100311', 'Infra grpapr14', 'TAB', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp14@hcl.com', 'AXISBANK'),
+('100312', 'Infra grpapr15', 'TAB', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp15@hcl.com', 'AXISBANK'),
+('100313', 'Infra grpapr16', 'TAB', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp16@hcl.com', 'AXISBANK'),
+
+('100314', 'Infra grpapr53', 'HDWP', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp53@hcl.com', 'AXISBANK'),
+('100315', 'Infra grpapr54', 'HDWP', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp54@hcl.com', 'AXISBANK'),
+('100316', 'Infra grpapr55', 'HDWP', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp55@hcl.com', 'AXISBANK'),
+('100317', 'Infra grpapr56', 'HDWP', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp56@hcl.com', 'AXISBANK'),
+
+('100318', 'Infra grpapr103', 'MID', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp103@hcl.com', 'AXISBANK'),
+('100319', 'Infra grpapr104', 'MID', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp104@hcl.com', 'AXISBANK'),
+('100320', 'Infra grpapr105', 'MID', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp105@hcl.com', 'AXISBANK'),
+('100321', 'Infra grpapr106', 'MID', 'IR', 'E153:Dalhousie Square Branch', 'Branch:Teller', 'infragrp106@hcl.com', 'AXISBANK');
+
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[groupapprovermaster](
+ [memotype], 
+ [groupid] ,
+ [employeeid] ,
+ [sequenceid]
+)
+VALUES
+/***************************************Infrarequisition Group Approver Master Data************************************************/
+( 'Infra Requisition','Tab Team','100310','1' ),
+( 'Infra Requisition','Tab Team','100311','1' ),
+( 'Infra Requisition','Tab Team','100312','1' ),
+( 'Infra Requisition','Tab Team','100313','1' ),
+
+( 'Infra Requisition','Hardware Provisioning Team','100314','5' ),
+( 'Infra Requisition','Hardware Provisioning Team','100315','5' ),
+( 'Infra Requisition','Hardware Provisioning Team','100316','5' ),
+( 'Infra Requisition','Hardware Provisioning Team','100317','5' ),
+
+( 'Infra Requisition','Middleware Team','100318','10' ),
+( 'Infra Requisition','Middleware Team','100319','10' ),
+( 'Infra Requisition','Middleware Team','100320','10' ),
+( 'Infra Requisition','Middleware Team','100321','10' );
+
+/*********************************************************************************************************************/
+
+
+
+UPDATE [axisoas].[oas].[groupapprovermaster]
+SET [actions] = 'ALL'
+WHERE [groupid] = 'Tab Team';
+
+
+
+UPDATE [axisoas].[oas].[groupapprovermaster]
+SET [actions] = 'ADDFYI##APPROVE##SAVE'
+WHERE [groupid] = 'Hardware Provisioning Team';
+
+
+
+UPDATE [axisoas].[oas].[groupapprovermaster]
+SET [actions] = 'ADDFYI##APPROVE'
+WHERE [groupid] = 'Middleware Team';
+
+
+/*********************************************************************************************************************/
+
+
+/*********************************************************************************************************************/
+
+
+UPDATE [axisoas].[oas].[groupapprovermaster]
+SET [groupmail] = 'tabgrp@hcl.com'
+WHERE [groupid] = 'Tab Team';
+
+
+
+UPDATE [axisoas].[oas].[groupapprovermaster]
+SET [groupmail] = 'hardwareprogrp@hcl.com'
+WHERE [groupid] = 'Hardware Provisioning Team';
+
+
+
+UPDATE [axisoas].[oas].[groupapprovermaster]
+SET [groupmail] = 'middlewaregrp@hcl.com'
+WHERE [groupid] = 'Middleware Team';
+
+UPDATE [axisoas].[oas].[groupapprovermaster]
+SET [groupmail] = 'dbteamgrp@hcl.com'
+WHERE [groupid] = 'DB Team';
+/*********************************************************************************************************************/
+
+
+
+ALTER TABLE [oas].[checkermaster]
+ADD [createdat]       DATETIME2 (7) CONSTRAINT [DEFAULT_checkermaster_createdat] DEFAULT (getdate()) NULL,
+    [updatedat]       DATETIME2 (7) CONSTRAINT [DEFAULT_checkermaster_updatedat] DEFAULT (getdate()) NULL;
+
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[groupapprovermaster]
+ADD [createdat]       DATETIME2 (7) CONSTRAINT [DEFAULT_groupapprovermaster_createdat] DEFAULT (getdate()) NULL,
+    [updatedat]       DATETIME2 (7) CONSTRAINT [DEFAULT_groupapprovermaster_updatedat] DEFAULT (getdate()) NULL;
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[coremaster]
+ADD [createdat]       DATETIME2 (7) CONSTRAINT [DEFAULT_coremaster_createdat] DEFAULT (getdate()) NULL,
+    [updatedat]       DATETIME2 (7) CONSTRAINT [DEFAULT_coremaster_updatedat] DEFAULT (getdate()) NULL;
+
+
+/*********************************************************************************************************************/
+ALTER TABLE [oas].[usersaccessmaster]
+ADD [createdat]       DATETIME2 (7) CONSTRAINT [DEFAULT_usersaccessmaster_createdat] DEFAULT (getdate()) NULL,
+    [updatedat]       DATETIME2 (7) CONSTRAINT [DEFAULT_usersaccessmaster_updatedat] DEFAULT (getdate()) NULL;
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[infratemplatedetails]
+ADD [createdat]       DATETIME2 (7) CONSTRAINT [DEFAULT_infratemplatedetails_createdat] DEFAULT (getdate()) NULL,
+    [updatedat]       DATETIME2 (7) CONSTRAINT [DEFAULT_infratemplatedetails_updatedat] DEFAULT (getdate()) NULL;
+/*********************************************************************************************************************/
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ 
+
+ALTER view [oas].[fyilist] as
+select req.axisrequestid,req.Id as reqid,req.memoname,req.subject,req.currentuser,req.currentusername,
+req.assigneddate,req.updatedat, req.status,req.initiatorid, req.currentuserstatus, person.fyiid,person.Id,person.toid,
+req.submemoname, req.submemotypeid
+from oas.fyiperson person,oas.request req where person.requestid = req.Id
+and req.status not in (4,5)
+UNION
+
+select req.axisrequestid,req.Id as reqid,req.memoname,req.subject,req.currentuser,req.currentusername,
+req.assigneddate,req.updatedat,req.status,req.initiatorid, req.currentuserstatus, person.fyiid,person.Id,person.toid,
+req.submemoname, req.submemotypeid
+from oas.fyiperson person,oas.request req where person.requestid = req.Id
+and req.status in (4,5) and req.updatedat >= GETDATE()-30
+
+ 
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER view [oas].[myfyilist] as
+select req.axisrequestid,
+    req.Id as reqid,
+    req.memoname,
+    req.subject,
+    req.currentuser, req.currentusername,
+    req.assigneddate, req.updatedat, req.status, req.initiatorid, req.currentuserstatus,req.submemoname, req.submemotypeid,
+    fyi.fromid
+from oas.fyi fyi, oas.request req
+where fyi.requestid = req.Id and req.status not in (4,5)   group by
+req.axisrequestid,
+    req.Id,
+    req.memoname,
+    req.subject,
+    req.currentuser, req.currentusername,
+    req.assigneddate,req.updatedat, req.status, req.initiatorid, req.currentuserstatus,req.submemoname, req.submemotypeid,
+    fyi.fromid
+UNION
+select req.axisrequestid,req.Id as reqid,req.memoname,req.subject,req.currentuser,req.currentusername,
+req.assigneddate,req.updatedat,req.status,req.initiatorid,req.currentuserstatus,req.submemoname, req.submemotypeid, fyi.fromid
+from oas.fyi fyi,oas.request req where fyi.requestid = req.Id and req.status  in (4,5) AND req.updatedat >= GETDATE()-30
+group by
+req.axisrequestid,
+    req.Id,
+    req.memoname,
+    req.subject,
+    req.currentuser, req.currentusername,
+    req.assigneddate,req.updatedat, req.status, req.initiatorid, req.currentuserstatus,req.submemoname, req.submemotypeid,fyi.fromid
+ 
+GO
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ 
+
+
+ALTER view [oas].[upcominglist] as SELECT req.axisrequestid,
+
+req.memoname,
+
+req.subject,
+
+req.initiatorname,
+
+req.currentuser,
+
+req.id,
+
+req.initiatordept,
+
+req.updatedat,
+
+req.submemoname, 
+
+req.submemotypeid,
+
+appr.approvarid,
+
+
+(SELECT String_agg(CONVERT (NVARCHAR (max), Concat(approvar.approvarname,
+
+'-',
+
+approvar.approvarid,'-',approvar.[sequence])
+
+), ',') AS apprnames
+
+FROM oas.approvar
+
+WHERE approvar.requestid = req.id
+
+AND approvar.isskipped != 1
+
+AND approvar.[sequence] != 0) AS apprnames
+
+FROM oas.request AS req,
+
+oas.approvar AS appr
+
+WHERE req.[status] NOT IN ( 3, 4, 5 , 10, 11, 12)
+
+AND req.id = appr.requestid
+
+-- AND appr.approvarid = '100202'
+
+AND appr.isskipped != 1
+
+AND appr.[sequence] != 0
+
+AND appr.status = 0
+
+GO
+
+/*********************************************************************************************************************/
+ALTER TABLE oas.attachment
+ADD [isskipped] INT   CONSTRAINT [DEFAULT_attachment_isskipped] DEFAULT ((0)) NOT NULL;
+/*********************************************************************************************************************/
+ALTER TABLE oas.projectattachment
+ADD [isskipped] INT   CONSTRAINT [DEFAULT_projectattachment_isskipped] DEFAULT ((0)) NOT NULL;
+/*********************************************************************************************************************/
+CREATE TABLE [oas].[eamilhistory] (
+    [Id]        INT            IDENTITY (1, 1) NOT NULL,
+    [toemail]   VARCHAR (500)  NULL,
+    [ccemail]   VARCHAR (500)  NULL,
+    [status]    VARCHAR (255)  NULL,
+    [requestid] VARCHAR (50)   NULL,
+    [subject]   VARCHAR (1024) NULL,
+    [body]      TEXT           NULL,
+    [createdat] DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+
+/*********************************************************************************************************************/
+
+DROP TABLE [oas].[cbo]
+
+
+CREATE TABLE [oas].[cbo] (
+    [id]                      INT            IDENTITY (1, 1) NOT NULL,
+    [customerid]              NVARCHAR (255) NOT NULL,
+    [unitname]                NVARCHAR (255) NULL,
+    [borrowername]            NVARCHAR (255) NULL,
+    [workid]                  VARCHAR (255)  NULL,
+    [quarter]                 VARCHAR (255)  NULL,
+    [salesvalue]              VARCHAR (255)  NULL,
+    [createdat]               DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat]               DATETIME       DEFAULT (getdate()) NOT NULL,
+    [requestid]               INT            NULL,
+    [matrixflag]              INT            NULL,
+    [eventtype]               INT            NULL,
+    [finalapproverid]         INT            NULL,
+    [finalapprovername]       VARCHAR (255)  NULL,
+    [finalapproverresponseid] INT            NULL,
+    [finalapproverresponse]   VARCHAR (255)  NULL,
+    CONSTRAINT [pk_cbo_id] PRIMARY KEY CLUSTERED ([id] ASC),
+    FOREIGN KEY ([requestid]) REFERENCES [oas].[request] ([Id]) ON DELETE CASCADE
+);
+
+
+GO
+CREATE NONCLUSTERED INDEX [idx_requestid]
+    ON [oas].[cbo]([requestid] ASC);
+
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
+
