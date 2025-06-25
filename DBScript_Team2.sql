@@ -1609,17 +1609,300 @@ CREATE NONCLUSTERED INDEX [idx_requestid]
 
 /*********************************************************************************************************************/
 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+CREATE FUNCTION [oas].[upcomingusers]
+ 
+(
+ @loguser int,
+ @topresults int
+)
+ returns @result TABLE (
+    axisrequestid varchar(255),
+    memoname varchar(255),
+    subject varchar(5000),
+    initiatorname varchar(255),
+    currentuser varchar(255),
+    id int,
+    initiatordept varchar(255),
+    updatedat DATETIME,
+    approvarid int,
+    apprnames varchar(5000)
+    ) 
+
+as
+BEGIN
+ if (  @topresults > 0)
+    BEGIN
+        insert into @result select top (@topresults) * from [oas].[upcominglist] WHERE approvarid=@loguser
+    END
+  else
+    insert into @result select  * from [oas].[upcominglist] WHERE approvarid=@loguser
+    RETURN
+END;
+
+
+
+GO
 /*********************************************************************************************************************/
+/***************************************************24th June 2025******************************************************************/
+
+
+CREATE TABLE [oas].[eamilhistory] (
+    [Id]        INT            IDENTITY (1, 1) NOT NULL,
+    [toemail]   VARCHAR (500)  NULL,
+    [ccemail]   VARCHAR (500)  NULL,
+    [status]    VARCHAR (255)  NULL,
+    [requestid] VARCHAR (50)   NULL,
+    [subject]   VARCHAR (1024) NULL,
+    [body]      TEXT           NULL,
+    [createdat] DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+/*********************************************************************************************************************/
+
+
+CREATE TABLE [oas].[department] (
+    [Id]             INT            IDENTITY (1, 1) NOT NULL,
+    [departmenttype] VARCHAR (256)  NULL,
+    [departmentname] VARCHAR (1024) NULL,
+    [createdat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+/*********************************************************************************************************************/
+CREATE TABLE [oas].[deptmemotype] (
+    [Id]             INT           IDENTITY (1, 1) NOT NULL,
+    [memoname]       VARCHAR (64)  NULL,
+    [departmenttype] VARCHAR (256) NULL,
+    [createdat]      DATETIME      DEFAULT (getdate()) NOT NULL,
+    [updatedat]      DATETIME      DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
 
 /*********************************************************************************************************************/
 
+CREATE TABLE [oas].[reportaccess] (
+    [reportid]   INT           IDENTITY (1, 1) NOT NULL,
+    [reportname] VARCHAR (500) NOT NULL,
+    [createdat]  DATETIME      DEFAULT (getdate()) NOT NULL,
+    [updatedat]  DATETIME      DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([reportid] ASC)
+);
+
 /*********************************************************************************************************************/
+CREATE TABLE [oas].[reportdepartment] (
+    [Id]           INT      IDENTITY (1, 1) NOT NULL,
+    [reportid]     INT      NOT NULL,
+    [departmentid] INT      NOT NULL,
+    [createdat]    DATETIME DEFAULT (getdate()) NOT NULL,
+    [updatedat]    DATETIME DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([departmentid]) REFERENCES [oas].[department] ([Id]),
+    FOREIGN KEY ([reportid]) REFERENCES [oas].[reportaccess] ([reportid]) ON DELETE CASCADE
+);
+
+
+/*********************************************************************************************************************/
+CREATE TABLE [oas].[reportmemotypes] (
+    [Id]         INT          IDENTITY (1, 1) NOT NULL,
+    [reportid]   INT          NOT NULL,
+    [memoname]   VARCHAR (50) NOT NULL,
+    [memotypeid] INT          NOT NULL,
+    [createdat]  DATETIME     DEFAULT (getdate()) NOT NULL,
+    [updatedat]  DATETIME     DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([memoname]) REFERENCES [oas].[memotype] ([memoname]),
+    FOREIGN KEY ([reportid]) REFERENCES [oas].[reportaccess] ([reportid]) ON DELETE CASCADE
+);
+
+
+/*********************************************************************************************************************/
+CREATE TABLE [oas].[reportspoc] (
+    [Id]        INT            IDENTITY (1, 1) NOT NULL,
+    [reportid]  INT            NOT NULL,
+    [spocid]    INT            NOT NULL,
+    [spocname]  VARCHAR (1024) NULL,
+    [createdat] DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat] DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([reportid]) REFERENCES [oas].[reportaccess] ([reportid]) ON DELETE CASCADE
+);
+
+/*********************************************************************************************************************/
+DROP TABLE [oas].[submemotype] ;
+DROP TABLE [oas].[memotype] ;
+
+CREATE TABLE [oas].[memotype] (
+    [Id]         INT           CONSTRAINT [DEFAULT_memotype_Id] DEFAULT ((0)) NULL,
+    [memoname]   VARCHAR (50)  NOT NULL,
+    [submemoref] VARCHAR (100) NULL,
+    [createdat]  DATETIME      DEFAULT (getdate()) NULL,
+    [updatedat]  DATETIME      DEFAULT (getdate()) NULL,
+    [isdefault]  BIT           DEFAULT ((0)) NOT NULL,
+    CONSTRAINT [PK_memotype] PRIMARY KEY CLUSTERED ([memoname] ASC)
+);
+
+
+CREATE TABLE [oas].[submemotype] (
+    [id]        INT          IDENTITY (1, 1) NOT NULL,
+    [memoname]  VARCHAR (50) NULL,
+    [memoid]    INT          NOT NULL,
+    [createdat] DATETIME     DEFAULT (getdate()) NULL,
+    [updatedat] DATETIME     DEFAULT (getdate()) NULL,
+    CONSTRAINT [pk_submemo] PRIMARY KEY CLUSTERED ([id] ASC)
+);
+
+/***************************************************24th June 2025******************************************************************/
+
+INSERT INTO [oas].[memotype](
+ [Id], [memoname], [submemoref] 
+)
+VALUES
+( 
+  '1','Non - Financial','nonfinancial_submemo'
+),
+
+( 
+  '2','Financial','financial_submemo'
+),
+
+( 
+  '3','Axis Messenger','axismessenger_submemo'
+),
+
+( 
+  '6','Server License',''
+),
+
+( 
+  '7','SLBC','slbc_submemo'
+),
+
+( 
+  '8','CBO Monitoring','cbo_eventtype'
+),
+
+( 
+  '9','Infra Requisition',''
+),
+
+( 
+  '11','Cloud Portal Access',''
+),
+
+( 
+  '12','Dev Ops Tool Access',''
+),
+
+( 
+  '17','Deviation','deviation_submemo'
+),
+
+( 
+  '20','End User License','enduserlicense_submemo'
+),
+
+( 
+  '21','User Access Form','useraccessform_submemo'
+);
+
+/*********************************************************************************************************************/
+    ALTER TABLE [oas].[Employee_Master_VOLT]
+    ADD  [domain]           NVARCHAR (50)  NULL;
 
 /*********************************************************************************************************************/
 
-/*********************************************************************************************************************/
+
 
 /*********************************************************************************************************************/
+/*
+DROP TABLE [oas].[department] ;
 
+DROP TABLE [oas].[deptmemotype] ;
+
+DROP TABLE [oas].[reportaccess] ;
+
+DROP TABLE [oas].[reportdepartment] ;
+
+DROP TABLE [oas].[reportmemotypes] ;
+
+DROP TABLE [oas].[reportspoc] ;
+
+DROP TABLE [oas].[submemotype] ;
+
+DROP TABLE [oas].[memotype] ;
+*/
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+CREATE FUNCTION [oas].[upcomingusers]
+ 
+(
+ @loguser int,
+ @topresults int
+)
+ returns @result TABLE (
+    axisrequestid varchar(255),
+    memoname varchar(255),
+    subject varchar(5000),
+    initiatorname varchar(255),
+    currentuser varchar(255),
+    id int,
+    initiatordept varchar(255),
+    updatedat DATETIME,
+    approvarid int,
+    apprnames varchar(5000)
+    ) 
+
+as
+BEGIN
+ if (  @topresults > 0)
+    BEGIN
+        insert into @result select top (@topresults) * from [oas].[upcominglist] WHERE approvarid=@loguser
+    END
+  else
+    insert into @result select  * from [oas].[upcominglist] WHERE approvarid=@loguser
+    RETURN
+END;
+
+
+
+GO
+
+/*********************************************************************************************************************/
+update oas.Employee_Master_VOLT
+set Department = 'C002:Information Technology'
+where Display_Name Like '%Axis%'
+
+select * from oas.Employee_Master_VOLT where Display_Name Like '%Axis%'
+
+update oas.Employee_Master_VOLT
+set Department = 'C002:Information Technology'
+where Display_Name Like '%UA%'
+
+select * from oas.Employee_Master_VOLT where Display_Name Like '%UA%'
+
+update oas.Employee_Master_VOLT
+set Department = 'C002:Information Technology - Infrastructure'
+where Display_Name Like '%Infra%'
+
+select * from oas.Employee_Master_VOLT where Display_Name Like '%Infra%'
+
+
+update oas.Employee_Master_VOLT
+set Department = 'C002:Information Technology'
+where Display_Name Like '%eul%'
+select * from oas.Employee_Master_VOLT where Display_Name Like '%eul%'
 /*********************************************************************************************************************/
 
