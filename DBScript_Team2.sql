@@ -968,8 +968,10 @@ VALUES
 ),
 ( 
   '100207', '1'
+),
+( 
+  '100290', '1'
 );
-
 
 /*********************************************************************************************************************/
 
@@ -1904,5 +1906,1145 @@ update oas.Employee_Master_VOLT
 set Department = 'C002:Information Technology'
 where Display_Name Like '%eul%'
 select * from oas.Employee_Master_VOLT where Display_Name Like '%eul%'
+/*********************************************************************************************************************/
+
+
+update oas.infratemplatedetails
+set isactive = 1
+
+
+update oas.Employee_Master_VOLT
+set Grade = 'Executive Director',
+Grade_Code = 'ED',
+Department = 'C002:Information Technology - Infrastructure'
+where EMPLOYEE_NUMBER = '100290';
+
+
+/**************************************************25th June 2025*******************************************************************/
+/**************************************************for Work flow Master*******************************************************************/
+
+
+ALTER TABLE [oas].[usersaccessmaster]
+ADD [departmentname] VARCHAR (1024) NULL;
+
+
+ALTER TABLE [oas].[groupapprovermaster]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+
+
+ALTER TABLE [oas].[infrarequest]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+ALTER TABLE [oas].[axismessengerrequest]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+ALTER TABLE [oas].[enduserlicenserequest]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+ALTER TABLE [oas].[serverlicenserequest]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+ALTER TABLE [oas].[useraccessrequest]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+ALTER TABLE [oas].[cloudrequests]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+ALTER TABLE [oas].[devoprequests]
+ADD [groupworkflowname] VARCHAR (255) NULL;
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROCEDURE [oas].[checkForValidDepartmentVerticalEmployee]
+    @employeeId NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT *
+    FROM oas.departmentvertical
+    WHERE deptapprover = @employeeId
+    AND deptapprover IN (
+        SELECT DISTINCT cm.employeeid
+        FROM oas.groupapprovermaster AS gam
+        JOIN oas.checkermaster AS cm ON gam.groupid = cm.groupid
+        WHERE gam.memotype = 'Axis Messenger'
+    );
+    
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+select * from oas.usersaccessmaster
+
+INSERT INTO [oas].[usersaccessmaster]
+     ([type], [employeeid]) 
+      VALUES 
+      ('Axis Messenger Users', '100290');
+
+
+
+      INSERT INTO [oas].[usersaccessmaster]
+     ([type], [employeeid]) 
+      VALUES 
+      ('Axis Messenger Users', '100215'),
+      ('Axis Messenger Users', '100216'),
+      ('Axis Messenger Users', '100217'),
+      ('Axis Messenger Users', '100218'),
+      ('Axis Messenger Users', '100219'),
+      ('Axis Messenger Users', '100220'),
+      ('Axis Messenger Users', '100221'),
+      ('Axis Messenger Users', '100222'),
+      ('Axis Messenger Users', '100223'),
+      ('Axis Messenger Users', '100224'),
+      ('Axis Messenger Users', '100225'),
+      ('Axis Messenger Users', '100226'),
+       ('Axis Messenger Users', '100227'),
+      ('Axis Messenger Users', '100228'),
+      ('Axis Messenger Users', '100229'),
+      ('Axis Messenger Users', '100230');
+
+/*********************************************************************************************************************/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+ALTER PROCEDURE [oas].[GroupApproversMasterMultipleInsert]
+    @inputArrayObj NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO [oas].[groupapprovermaster] (groupworkflowname,memotype, groupid,sequenceid, actions, groupmail,createdat,updatedat)
+    SELECT [groupworkflowname],[memotype], [groupid], [sequenceid], [actions],[groupmail],[createdat],[updatedat]
+    FROM OPENJSON(@inputArrayObj)
+    WITH (
+        groupworkflowname NVARCHAR(255),
+        memotype NVARCHAR(50),
+        groupid NVARCHAR(255),
+        sequenceid INT,
+        actions NVARCHAR(255),
+        groupmail NVARCHAR(255),
+        createdat DATETIME2 (7),
+        updatedat DATETIME2 (7)
+    );
+END
+GO
+
+/*********************************************************************************************************************/
+
+/*
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [oas].[getworkflowmasterdata] AS 
+
+SELECT  DISTINCT cm.employeeid, gam.groupworkflowname, gam.memotype,  gam.groupid, gam.sequenceid, 
+gam.actions, gam.groupmail, gam.createdat, gam.updatedat
+FROM oas.checkermaster AS cm , oas.groupapprovermaster AS gam
+WHERE gam.groupid = cm.groupid AND gam.memotype = cm.memotype
+
+ GO
+ */
+
+/*********************************************************************************************************************/
+/*
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [oas].[getworkflowmasterdata] AS 
+
+SELECT  DISTINCT gam.groupid, gam.groupworkflowname, gam.memotype,  gam.sequenceid, 
+gam.actions, gam.groupmail, gam.createdat, gam.updatedat
+FROM oas.checkermaster AS cm , oas.groupapprovermaster AS gam
+WHERE gam.groupid = cm.groupid AND gam.memotype = cm.memotype
+
+ GO
+ */
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[Employee_Master_VOLT]
+     ([CREATED_BY], [Group_Flag], [Job_Post], [MODIFIED_BY], [ExistingUser], [ip], [ErrorMsg], [Display_Name], [Grade], [FLAG], [MODIFIED_DATE], [OU_Flag], [Department], [EMAIL_ADDRESS], [SUPER_EMPID],  [EMPLOYEE_NUMBER], [Grade_Code], [CREATED_ON], [Manager_Flag], [UserDetails_Flag]) 
+      VALUES 
+
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr17', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp17@hcl.com', NULL,  '100336', 'IR', NULL, NULL, NULL),
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr18', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp18@hcl.com', NULL,  '100337', 'IR', NULL, NULL, NULL),
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr19', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp19@hcl.com', NULL,  '100338', 'IR', NULL, NULL, NULL),
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr120', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp120@hcl.com', NULL,  '100339', 'IR', NULL, NULL, NULL),
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr121', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp121@hcl.com', NULL,  '100340', 'IR', NULL, NULL, NULL),
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr122', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp122@hcl.com', NULL , '100341', 'IR', NULL, NULL, NULL),
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr123', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp123@hcl.com', NULL,  '100342', 'IR', NULL, NULL, NULL),
+      (NULL, NULL, 'Branch:Teller', NULL, NULL, NULL, NULL, 'Infra grpapr124', 'TAB', NULL, NULL, NULL, 'E153:Dalhousie Square Branch', 'infragrp124@hcl.com', NULL,  '100343', 'IR', NULL, NULL, NULL);
+     
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[groupapprovermaster]
+     ([groupmail], [groupid], [memotype], [employeeid], [sequenceid], [actions]) 
+      VALUES 
+
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100336', '1', 'ALL'),
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100337', '1', 'ALL'),
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100338', '1', 'ALL'),
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100339', '1', 'ALL'),
+
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100340', '1', 'ALL'),
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100341', '1', 'ALL'),
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100342', '1', 'ALL'),
+      ('tabgrp@hcl.com', 'Tab Team', 'Infra Requisition', '100343', '1', 'ALL');
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ 
+CREATE VIEW [oas].[getAllGroupIDs] AS 
+    SELECT   DISTINCT groupid,      groupmail,  memotype,   createdat,  updatedat 
+    FROM [oas].[checkermaster]
+
+GO
+
+
+/*********************************************************************************************************************/
+INSERT INTO [oas].[Employee_Master_VOLT]
+     ([Display_Name], [EMPLOYEE_NUMBER], [EMAIL_ADDRESS], [Grade_Code], [Grade], [Department], [Job_Post])
+      VALUES 
+
+      ('AppSec deviation', '100346', 'appsec@hcl.com','IT','ITAppsec','C002:Information Technology - Infrastructure', 'Branch:Teller');
+
+
+
+/*********************************************************************************************************************/
+INSERT INTO [oas].[checkermaster]
+     ([memotype], [groupid], [groupmail], [employeeid])
+      VALUES 
+      ('Deviation','AppSec','appsec@hcl.com', '100346');
+
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[checkermaster]
+     ([memotype], [groupid], [groupmail], [employeeid])
+      VALUES 
+      ('Deviation','InfoSecFYI','infosecfyi@hcl.com', '100320'),
+      ('Deviation','InfoSecFYI','infosecfyi@hcl.com', '100321'),
+      ('Deviation','InfoSecFYI','infosecfyi@hcl.com', '100322'),
+      ('Deviation','InfoSecFYI','infosecfyi@hcl.com', '100323');
+      
+
+/*********************************************************************************************************************/
+INSERT INTO [oas].[Employee_Master_VOLT]
+     ([Display_Name], [EMPLOYEE_NUMBER], [EMAIL_ADDRESS], [Grade_Code], [Grade], [Department], [Job_Post])
+      VALUES 
+
+      ('AppSec deviation', '100346', 'appsec@hcl.com','IT','ITAppsec','C002:Information Technology - Infrastructure', 'Branch:Teller');
+
+
+
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[grade]
+ADD [grade_order]        INT           NULL;
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[grade]
+     ([Grade_Code], [Grade],[grade_order])
+      VALUES 
+      ('MD&CEO', 'Managing Director & CEO',1),
+      ('DMD', 'Deputy Managing Director',2),
+      ('ED', 'Executive Director',3),
+      ('GE', 'Group Executive',4),
+      ('P', 'President',5),
+      ('EVP', 'Executive Vice President',6),
+      ('SVP II', 'Senior Vice President II',7),
+      ('SVP I', 'Senior Vice President I',8),
+      ('VP', 'Vice President',9),
+      ('DVP', 'Deputy Vice President',10),
+      ('AVP', 'Assistant Vice President',11),
+      ('SM', 'Senior Manager',12),
+      ('MGR', 'Manager',13),
+      ('DM', 'Deputy Manager',14),
+      ('AM', 'Assistant Manager',15),
+      ('AMS', 'Assistant Manager - Sales',16),
+      ('OS II', 'Officer Sales II',17),
+      ('OS I', 'Officer Sales I',18),
+      ('O', 'Officer',19),
+      ('OS', 'Officer-Sales',20),
+      ('BDE', 'Business Development Executive',21);
+
+
+
+
+
+/*********************************************************************************************************************/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROCEDURE [oas].[getsequenceapprovers]
+    @selectedmemotype NVARCHAR(50),
+    @employeeId NVARCHAR(500),
+    @employeeName NVARCHAR(500),
+    @departmentName NVARCHAR(500)
+
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @gradecodes NVARCHAR(MAX);
+    SET @gradecodes = '';
+    
+    -- Assign gradecodes based on selected memotype
+    IF (@selectedmemotype = 'Infra Requisition')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+    ELSE IF (@selectedmemotype = 'useraccess')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'cloudportalaccess')
+    BEGIN
+        SET @gradecodes = 'AVP,DVP,VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'devopstoolaccess')
+    BEGIN
+        SET @gradecodes = 'AVP,DVP,VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'ServerLicense')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'Deviation')
+    BEGIN
+        SET @gradecodes = 'InfoSecFYI';
+    END
+
+    IF(@selectedmemotype = 'Deviation')
+        BEGIN
+            SELECT * 
+            FROM [oas].[user_view] 
+            WHERE 
+                EMPLOYEE_NUMBER NOT IN 
+                (
+                    SELECT [employeeid] 
+                    FROM [oas].[checkermaster]
+                    WHERE memotype = @selectedmemotype AND groupid = @gradecodes
+                    
+                )
+                AND (
+                     @employeeId IS NULL OR @employeeId = '' 
+                    OR EMPLOYEE_NUMBER LIKE '%' + @employeeId + '%'
+                )
+                AND (
+                    @employeeName IS NULL OR @employeeName = '' 
+                    OR Display_Name LIKE '%' + @employeeName + '%'
+                )
+                AND (
+                    @departmentName IS NULL OR @departmentName = '' 
+                    OR Department LIKE '%' + @departmentName + '%'
+                )
+        END
+    
+    ELSE
+        BEGIN
+        -- Select eligible employees
+            SELECT * 
+            FROM [oas].[user_view] 
+            WHERE 
+                (
+                    --@gradecodes = '' OR
+                    Grade_Code IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@gradecodes, ','))
+                )
+                AND (
+                     @employeeId IS NULL OR @employeeId = '' 
+                    OR EMPLOYEE_NUMBER LIKE '%' + @employeeId + '%'
+                )
+                AND (
+                    @employeeName IS NULL OR @employeeName = '' 
+                    OR Display_Name LIKE '%' + @employeeName + '%'
+                )
+                AND (
+                    @departmentName IS NULL OR @departmentName = '' 
+                    OR Department LIKE '%' + @departmentName + '%'
+                )           
+                
+
+                AND EMPLOYEE_NUMBER NOT IN 
+                (
+                    SELECT [employeeid] 
+                    FROM [oas].[checkermaster]
+                    WHERE memotype = @selectedmemotype
+                )
+        END
+END
+GO
+
+
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Vice President',
+[Grade_Code] = 'VP'
+WHERE EMPLOYEE_NUMBER IN ('100231','100232','100233','100234','100235','100236','100237','100238')
+
+
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Senior Vice President I',
+[Grade_Code] = 'SVP I'
+WHERE EMPLOYEE_NUMBER IN ('100239','100240','100241','100242')
+
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Senior Vice President II',
+[Grade_Code] = 'SVP II'
+WHERE EMPLOYEE_NUMBER IN ('100243','100244','100245','100246')
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Executive Vice President',
+[Grade_Code] = 'EVP'
+WHERE EMPLOYEE_NUMBER IN ('100247','100248','100249','100250')
+
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'President',
+[Grade_Code] = 'P'
+WHERE EMPLOYEE_NUMBER IN ('100251','100252','100253','100254')
+
+/*********************************************************************************************************************/
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Group Executive',
+[Grade_Code] = 'GE'
+WHERE EMPLOYEE_NUMBER IN ('100255','100256','100257','100258');
+
+/*********************************************************************************************************************/
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Executive Director',
+[Grade_Code] = 'ED'
+WHERE EMPLOYEE_NUMBER IN ('100259','100310','100311','100312')
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Deputy Managing Director',
+[Grade_Code] = 'DMD'
+WHERE EMPLOYEE_NUMBER IN ('100313','100314','100315','100316')
+
+
+/*********************************************************************************************************************/
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Managing Director & CEO',
+[Grade_Code] = 'MD&CEO'
+WHERE EMPLOYEE_NUMBER IN ('100317','100318','100319','100320')
+
+/*********************************************************************************************************************/
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Deputy Vice President',
+[Grade_Code] = 'DVP'
+WHERE EMPLOYEE_NUMBER IN ('100321','100336','100337','100338')
+
+/*********************************************************************************************************************/
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Assistant Vice President',
+[Grade_Code] = 'AVP'
+WHERE EMPLOYEE_NUMBER IN ('100339','100340','100341','100342','100343')
+/*********************************************************************************************************************/
+/************************************************User Access Form*********************************************************************/
+
+
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Vice President',
+[Grade_Code] = 'VP'
+WHERE EMPLOYEE_NUMBER IN ('100260','100261','100262')
+
+
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Senior Vice President I',
+[Grade_Code] = 'SVP I'
+WHERE EMPLOYEE_NUMBER IN ('100263','100264','100265')
+
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Senior Vice President II',
+[Grade_Code] = 'SVP II'
+WHERE EMPLOYEE_NUMBER IN ('100266','100267','100268')
+
+/*********************************************************************************************************************/
+
+
+UPDATE  [oas].[Employee_Master_VOLT]
+SET 
+[Grade] = 'Executive Vice President',
+[Grade_Code] = 'EVP'
+WHERE EMPLOYEE_NUMBER IN ('100269','100270','100288','100289')
+
+
+/*********************************************************************************************************************/
+update oas.groupapprovermaster
+set groupworkflowname = 'infraworkflow1'
+where memotype = 'Infra requisition'
+
+update oas.groupapprovermaster
+set groupworkflowname = 'axisworkflow1'
+where memotype = 'Axis Messenger'
+
+update oas.groupapprovermaster
+set groupworkflowname = 'cloudworkflow1'
+where memotype = 'cloudportalaccess'
+
+update oas.groupapprovermaster
+set groupworkflowname = 'enduserworkflow1'
+where memotype = 'EndUserLicense'
+
+
+update oas.groupapprovermaster
+set groupworkflowname = 'ServerLicenseWorkflow1'
+where memotype = 'ServerLicense'
+
+update oas.groupapprovermaster
+set groupworkflowname = 'useraccessWorkflow1'
+where memotype = 'useraccess'
+
+update oas.groupapprovermaster
+set groupworkflowname = 'devopstoolaccessWorkflow1'
+where memotype = 'devopstoolaccess'
+/*********************************************************************************************************************/
+
+
+
+INSERT INTO [oas].[checkermaster](
+ [memotype], 
+ [groupid] ,
+ [employeeid] ,
+ [groupmail]
+)
+VALUES
+/***************************************Infra Requisition Group Approver Master Data************************************************/
+( 'Infra Requisition','Tab Team','100238','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100239','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100310','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100311','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100312','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100313','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100336','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100337','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100338','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100339','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100340','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100341','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100342','tabgrp@hcl.com' ),
+( 'Infra Requisition','Tab Team','100343','tabgrp@hcl.com' ),
+
+( 'Infra Requisition','DB/IT/Middleware','100240','dbitmiddlewaregrp@hcl.com' ),
+( 'Infra Requisition','DB/IT/Middleware','100241','dbitmiddlewaregrp@hcl.com' ),
+
+( 'Infra Requisition','EY License Team','100242','eylicensegrp@hcl.com' ),
+( 'Infra Requisition','EY License Team','100243','eylicensegrp@hcl.com' ),
+
+( 'Infra Requisition','Hardware Team','100244','hardwaregrp@hcl.com' ),
+( 'Infra Requisition','Hardware Team','100245','hardwaregrp@hcl.com' ),
+
+( 'Infra Requisition','Hardware Provisioning Team','100246','hardwareprogrp@hcl.com' ),
+( 'Infra Requisition','Hardware Provisioning Team','100247','hardwareprogrp@hcl.com' ),
+( 'Infra Requisition','Hardware Provisioning Team','100314','hardwareprogrp@hcl.com' ),
+( 'Infra Requisition','Hardware Provisioning Team','100315','hardwareprogrp@hcl.com' ),
+( 'Infra Requisition','Hardware Provisioning Team','100316','hardwareprogrp@hcl.com' ),
+( 'Infra Requisition','Hardware Provisioning Team','100317','hardwareprogrp@hcl.com' ),
+
+( 'Infra Requisition','CMDB Team','100248','cmdbgrp@hcl.com' ),
+( 'Infra Requisition','CMDB Team','100249','cmdbgrp@hcl.com' ),
+
+( 'Infra Requisition','Acros Team','100250','acrosgrp@hcl.com' ),
+( 'Infra Requisition','Acros Team','100251','acrosgrp@hcl.com' ),
+
+( 'Infra Requisition','CAPM Team','100252','capmgrp@hcl.com' ),
+( 'Infra Requisition','CAPM Team','100253','capmgrp@hcl.com' ),
+
+( 'Infra Requisition','DCS Team','100254','dcsgrp@hcl.com' ),
+( 'Infra Requisition','DCS Team','100255','dcsgrp@hcl.com' ),
+
+( 'Infra Requisition','Middleware Team','100256','middlewaregrp@hcl.com' ),
+( 'Infra Requisition','Middleware Team','100257','middlewaregrp@hcl.com' ),
+( 'Infra Requisition','Middleware Team','100318','middlewaregrp@hcl.com' ),
+( 'Infra Requisition','Middleware Team','100319','middlewaregrp@hcl.com' ),
+( 'Infra Requisition','Middleware Team','100320','middlewaregrp@hcl.com' ),
+( 'Infra Requisition','Middleware Team','100321','middlewaregrp@hcl.com' ),
+
+
+( 'Infra Requisition','DB Team','100258','dbteamgrp@hcl.com' ),
+( 'Infra Requisition','DB Team','100259','dbteamgrp@hcl.com' );
+
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[groupapprovermaster](
+[groupworkflowname],
+ [memotype], 
+ [groupid] ,
+ [sequenceid],
+ [actions],
+ [groupmail]
+)
+VALUES
+/***************************************Infra Requisition Group Approver Master Data************************************************/
+( 'infraworkflow2','Infra Requisition','Tab Team','1','ALL','tabgrp@hcl.com' ),
+( 'infraworkflow2','Infra Requisition','DB/IT/Middleware','2','ALL','dbitmiddlewaregrp@hcl.com' ),
+( 'infraworkflow2','Infra Requisition','Hardware Team','3','ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK','hardwaregrp@hcl.com' ),
+
+( 'infraworkflow3','Infra Requisition','Tab Team','1','ALL','tabgrp@hcl.com' ),
+( 'infraworkflow3','Infra Requisition','DB/IT/Middleware','2','ALL','dbitmiddlewaregrp@hcl.com' ),
+( 'infraworkflow3','Infra Requisition','DB Team','3','ADDFYI##APPROVE','dbteamgrp@hcl.com' ),
+( 'infraworkflow3','Infra Requisition','Hardware Team','4','ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK','hardwaregrp@hcl.com' );
+/*********************************************************************************************************************/
+
+UPDATE [oas].[groupapprovermaster]
+SET createdat = GETDATE(),
+updatedat = GETDATE()
+WHERE groupworkflowname = 'infraworkflow1'
+
+
+UPDATE [oas].[groupapprovermaster]
+SET groupworkflowname = 'infraworkflow1'
+WHERE memotype = 'Infra Requisition'
+
+
+UPDATE [oas].[groupapprovermaster]
+SET createdat = GETDATE(),
+updatedat = GETDATE()
+WHERE groupworkflowname = 'infraworkflow1'
+
+/*********************************************************************************************************************/
+
+
+
+/*********************************************************************************************************************/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE FUNCTION [oas].[getdept]
+(
+    @detptname VARCHAR(500)
+)
+RETURNS VARCHAR(500)
+AS
+BEGIN
+ declare @count int=0;
+ declare @returndept VARCHAR(500);
+ 
+select @count=count(*) from oas.department where departmentname=@detptname;
+
+if @count>0
+select @returndept= d.departmenttype from oas.department d where departmentname=@detptname;
+else 
+set @returndept='others'
+
+return @returndept;
+END;
+
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE PROCEDURE [oas].[checkForValidDepartmentVerticalEmployee]
+    @employeeId NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT *
+    FROM oas.departmentvertical
+    WHERE deptapprover = @employeeId
+    OR deptapprover IN (
+        SELECT DISTINCT cm.employeeid
+        FROM oas.groupapprovermaster AS gam
+        JOIN oas.checkermaster AS cm ON gam.groupid = cm.groupid
+        WHERE gam.memotype = 'Axis Messenger'
+    );
+    
+END
+GO
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[reportmaster] (
+    [Id]             INT            IDENTITY (1, 1) NOT NULL,
+    [reportname]     VARCHAR (500)  NOT NULL,
+    [memotype]       VARCHAR (16)   NOT NULL,
+    [memoid]         INT            NOT NULL,
+    [memoname]       VARCHAR (50)   NOT NULL,
+    [departmentid]   INT            NOT NULL,
+    [departmentname] VARCHAR (1024) NOT NULL,
+    [createdat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER VIEW [oas].[getworkflowmasterdata] AS 
+
+SELECT 
+    cm.employeeid,
+    gam.groupworkflowname,
+    gam.memotype,
+    gam.groupid,
+    gam.sequenceid,
+    COUNT(gam.groupid) AS workflowCount,
+    gam.actions,
+    gam.groupmail,
+    gam.createdat,
+    gam.updatedat
+FROM 
+    oas.groupapprovermaster AS gam
+JOIN 
+    oas.checkermaster AS cm
+    ON gam.groupid = cm.groupid AND gam.memotype = cm.memotype
+GROUP BY 
+    gam.groupworkflowname,
+    gam.memotype,
+    gam.groupid,
+    gam.sequenceid,
+    gam.actions,
+    gam.groupmail,
+    gam.createdat,
+    gam.updatedat,
+    cm.employeeid
+
+
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[getGroupApproversByMemotype]
+    @selectedmemotype NVARCHAR(50),
+    @selectedGroupWorkflowName NVARCHAR(255),
+    @selectedGroupid NVARCHAR(255)
+    
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF (@selectedmemotype IS NULL OR LTRIM(RTRIM(@selectedmemotype)) = '')
+        BEGIN
+            SELECT DISTINCT gm.groupid, gm.groupworkflowname, gm.memotype, gm.sequenceid, gm.groupmail, cm.employeeid,  gm.actions
+            FROM [oas].[groupapprovermaster] AS gm, [oas].[checkermaster] AS cm 
+            WHERE  gm.groupid = cm.groupid AND gm.memotype = cm.memotype 
+        END
+    ELSE
+        BEGIN
+            DECLARE @workflowname NVARCHAR(MAX);
+            SET @workflowname = '';
+
+            -- Determine the workflow name
+            IF (@selectedGroupWorkflowName IS NULL OR LTRIM(RTRIM(@selectedGroupWorkflowName)) = '')
+                BEGIN
+                    SELECT TOP 1 @workflowname = groupworkflowname
+                    FROM [oas].[groupapprovermaster]
+                    WHERE memotype = @selectedmemotype
+                    ORDER BY createdat DESC;
+                END
+            ELSE
+                BEGIN
+                    SET @workflowname = @selectedGroupWorkflowName;
+                END
+            
+                IF (@selectedGroupid IS NULL OR LTRIM(RTRIM(@selectedGroupid)) = '')
+                    BEGIN
+                        SELECT DISTINCT gm.groupid, gm.groupworkflowname, gm.memotype, gm.sequenceid, gm.groupmail, cm.employeeid,  gm.actions
+                        FROM [oas].[groupapprovermaster] AS gm, [oas].[checkermaster] AS cm 
+                        WHERE gm.groupworkflowname = @workflowname AND gm.groupid = cm.groupid AND gm.memotype = cm.memotype AND gm.memotype = @selectedmemotype
+                    END
+                ELSE
+                    BEGIN
+                        SELECT DISTINCT gm.groupid, gm.groupworkflowname, gm.memotype, gm.sequenceid, gm.groupmail, cm.employeeid,  gm.actions
+                        FROM [oas].[groupapprovermaster] AS gm, [oas].[checkermaster] AS cm 
+                        WHERE gm.groupworkflowname = @workflowname AND gm.groupid = cm.groupid AND  gm.groupid = @selectedGroupid AND gm.memotype = cm.memotype AND gm.memotype = @selectedmemotype
+                    END
+                
+        END
+
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[getsequenceapprovers]
+    @selectedmemotype NVARCHAR(50),
+    @employeeIdorName NVARCHAR(500),
+    @departmentName NVARCHAR(500)
+
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @gradecodes NVARCHAR(MAX);
+    SET @gradecodes = '';
+    
+    -- Assign gradecodes based on selected memotype
+    IF (@selectedmemotype = 'Infra Requisition')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+    ELSE IF (@selectedmemotype = 'User Access Form')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'End User License')
+    BEGIN
+        SET @gradecodes = '';
+    END
+
+    ELSE IF (@selectedmemotype = 'Cloud Portal Access')
+    BEGIN
+        SET @gradecodes = 'AVP,DVP,VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'Dev Ops Tool Access')
+    BEGIN
+        SET @gradecodes = 'AVP,DVP,VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'Server License')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'Deviation')
+    BEGIN
+        SET @gradecodes = 'InfoSecFYI';
+    END
+
+    IF(@selectedmemotype = 'Deviation')
+        BEGIN
+            SELECT * 
+            FROM [oas].[user_view] 
+            WHERE 
+                EMPLOYEE_NUMBER NOT IN 
+                (
+                    SELECT [employeeid] 
+                    FROM [oas].[checkermaster]
+                    WHERE memotype = @selectedmemotype AND groupid = @gradecodes
+                    
+                )
+                AND (
+                     @employeeIdorName IS NULL OR @employeeIdorName = '' 
+                    OR EMPLOYEE_NUMBER LIKE '%' + @employeeIdorName + '%' OR  Display_Name LIKE '%' + @employeeIdorName + '%'
+                )
+                
+                AND (
+                    @departmentName IS NULL OR @departmentName = '' 
+                    OR Department LIKE '%' + @departmentName + '%'
+                )
+        END
+    
+    ELSE
+        BEGIN
+        -- Select eligible employees
+            SELECT * 
+            FROM [oas].[user_view] 
+            WHERE 
+                (
+                    @gradecodes = '' OR
+                    Grade_Code IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@gradecodes, ','))
+                )
+                AND (
+                     @employeeIdorName IS NULL OR @employeeIdorName = '' 
+                    OR EMPLOYEE_NUMBER LIKE '%' + @employeeIdorName + '%' OR  Display_Name LIKE '%' + @employeeIdorName + '%'
+                )
+                
+                AND (
+                    @departmentName IS NULL OR @departmentName = '' 
+                    OR Department LIKE '%' + @departmentName + '%'
+                )           
+                
+
+                AND EMPLOYEE_NUMBER NOT IN 
+                (
+                    SELECT [employeeid] 
+                    FROM [oas].[checkermaster]
+                    WHERE memotype = @selectedmemotype
+                )
+        END
+END
+GO
+
+/*********************************************************************************************************************/
+
+update oas.groupapprovermaster
+set memotype = 'User Access Form'
+where memotype = 'useraccess'
+
+/*********************************************************************************************************************/
+
+update oas.groupapprovermaster
+set memotype = 'End User License'
+where memotype = 'EndUserLicense'
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[checkermaster]
+     ([groupmail], [groupid], [memotype], [employeeid]) 
+      VALUES 
+      (NULL, 'End User', 'End User License', '100302'),
+
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[checkermaster]
+     ([memotype],[groupid], [employeeid]) 
+      VALUES 
+      ( 'End User License', 'MS License Checker','100296'),
+      ( 'End User License', 'MS License Checker','100297'),
+      ( 'End User License', 'MS License Approver','100298'),
+      ( 'End User License', 'MS License Approver','100299'),
+      ( 'End User License', 'MS License Team','100300'),
+      ( 'End User License', 'MS License Team','100301'),
+
+    ( 'User Access Form', 'User Access Checker','100267'),
+    ( 'User Access Form', 'User Access Checker','100268'),
+    ( 'User Access Form', 'User Access Approver','100269'),
+    ( 'User Access Form', 'User Access Approver','100270'),
+    ( 'User Access Form', 'User Access Execution','100288'),
+    ( 'User Access Form', 'User Access Execution','100289');
+
+
+
+/*********************************************************************************************************************/
+
+
+
+UPDATE [oas].[groupapprovermaster]
+SET createdat = GETDATE(),
+updatedat = GETDATE()
+WHERE groupworkflowname = 'infraworkflow1'
+
+UPDATE [oas].[groupapprovermaster]
+SET createdat = GETDATE(),
+updatedat = GETDATE()
+WHERE groupworkflowname = 'axisworkflow1'
+
+
+UPDATE [oas].[groupapprovermaster]
+SET createdat = GETDATE(),
+updatedat = GETDATE()
+WHERE groupworkflowname = 'enduserworkflow1'
+
+
+UPDATE [oas].[groupapprovermaster]
+SET createdat = GETDATE(),
+updatedat = GETDATE()
+WHERE groupworkflowname = 'useraccessWorkflow1'
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[checkermaster]
+     ([groupmail], [groupid], [memotype], [employeeid]) 
+      VALUES 
+      
+      (NULL, 'DCC Team', 'Axis Messenger', '100221'),
+      (NULL, 'DCC Team', 'Axis Messenger', '100222'),
+      (NULL, 'DCC Team', 'Axis Messenger', '100223'),
+      (NULL, 'Execution Team', 'Axis Messenger', '100224'),
+      (NULL, 'Execution Team', 'Axis Messenger', '100225'),
+      (NULL, 'Execution Team', 'Axis Messenger', '100226');
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[userroles](
+ [empnumber] ,[roleid] 
+)
+VALUES
+( 
+  '100290', '2'
+),
+( 
+  '100290', '3'
+),
+( 
+  '100207', '1'
+),
+( 
+  '100290', '1'
+);
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[autocloseerrorlog] (
+    [requestid]    VARCHAR (100)  NULL,
+    [ErrorNumber]  VARCHAR (100)  NULL,
+    [ErrorMessage] VARCHAR (2000) NULL,
+    [ErrorTime]    DATETIME       NULL
+);
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ 
+CREATE PROCEDURE [oas].[autoclose]
+        @days1 int 
+ AS
+ 
+BEGIN
+       
+ declare @autoapprovarid int;
+declare @autoapprovarname VARCHAR(100)
+declare @requestid int;
+
+
+select @autoapprovarid=CAST(keyvalue as int) , @autoapprovarname= keyname from oas.configurrationmaster where name='auto_approvar'
+ print @autoapprovarid
+DECLARE res_cur CURSOR
+    FOR 
+     select req.id from oas.request req WHERE req.requesttype='request' and req.status in (1,9) and DATEDIFF(DAY,req.updatedat,GETDATE())>@days1
+   -- union
+   -- select req.id from oas.request req  WHERE req.requesttype='draft'  and DATEDIFF(DAY,req.updatedat,GETDATE())>@days1
+
+BEGIN TRY
+
+OPEN res_cur
+FETCH NEXT FROM res_cur INTO @requestid;
+
+WHILE @@FETCH_STATUS = 0
+    BEGIN
+     print @requestid
+    INSERT into oas.history (fromid, fromname, fromstatus, requestid, remarks, createdat)
+    values
+        (@autoapprovarid, @autoapprovarname, 5, @requestid, 'Auto closed',GETDATE());
+    UPDATE oas.request set [status]=5, updatedat=GETDATE() where id=@requestid
+ FETCH NEXT FROM res_cur INTO @requestid;
+END
+
+END TRY
+BEGIN CATCH
+ print ERROR_MESSAGE()
+ INSERT INTO oas.autocloseerrorlog (requestid,ErrorNumber, ErrorMessage, ErrorTime)
+    VALUES ( @requestid,  ERROR_NUMBER(), ERROR_MESSAGE(),  GETDATE() );
+
+END CATCH
+
+CLOSE res_cur;
+DEALLOCATE res_cur;
+END
+
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+ALTER PROCEDURE [oas].[GroupApproversMasterMultipleInsert]
+    @inputArrayObj NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO [oas].[groupapprovermaster] (groupworkflowname,memotype, groupid,sequenceid, actions, groupmail,createdat,updatedat)
+    SELECT [groupworkflowname],[memotype], [groupid], [sequenceid], [actions],[groupmail],[createdat],[updatedat]
+    FROM OPENJSON(@inputArrayObj)
+    WITH (
+        groupworkflowname NVARCHAR(255),
+        memotype NVARCHAR(50),
+        groupid NVARCHAR(255),
+        sequenceid INT,
+        actions NVARCHAR(255),
+        groupmail NVARCHAR(255),
+        createdat DATETIME2 (7),
+        updatedat DATETIME2 (7)
+    );
+END
+GO
 /*********************************************************************************************************************/
 
