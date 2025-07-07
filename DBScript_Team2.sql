@@ -3048,3 +3048,538 @@ END
 GO
 /*********************************************************************************************************************/
 
+INSERT INTO [oas].[Employee_Master_VOLT]
+     ([Department], [Job_Post], [EMAIL_ADDRESS], [SUPER_EMPID], [EMPLOYEE_NUMBER], [Grade_Code], [Display_Name], [Grade]) 
+      VALUES 
+
+       ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp33@hcl.com', '100200', '100347', 'SVP I', 'Infra grpapr33', 'Senior Vice President I'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp34@hcl.com', '100200', '100348', 'SVP II', 'Infra grpapr34', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp35@hcl.com', '100200', '100349', 'SVP I', 'Infra grpapr35', 'Senior Vice President I'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp36@hcl.com', '100200', '100350', 'SVP II', 'Infra grpapr36', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp37@hcl.com', '100200', '100351', 'SVP I', 'Infra grpapr37', 'Senior Vice President I'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp38@hcl.com', '100200', '100352', 'SVP II', 'Infra grpapr38', 'Senior Vice President II'),
+
+
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp43@hcl.com', '100200', '100353', 'SVP II', 'Infra grpapr43', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp44@hcl.com', '100200', '100354', 'SVP II', 'Infra grpapr44', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp45@hcl.com', '100200', '100355', 'SVP II', 'Infra grpapr45', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp46@hcl.com', '100200', '100356', 'SVP II', 'Infra grpapr46', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp47@hcl.com', '100200', '100357', 'SVP II', 'Infra grpapr47', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp48@hcl.com', '100200', '100358', 'SVP II', 'Infra grpapr48', 'Senior Vice President II'),
+
+
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp53@hcl.com', '100200', '100359', 'SVP II', 'Infra grpapr53', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp54@hcl.com', '100200', '100360', 'EVP', 'Infra grpapr54', 'Executive Vice President'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp55@hcl.com', '100200', '100361', 'SVP II', 'Infra grpapr55', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp56@hcl.com', '100200', '100362', 'EVP', 'Infra grpapr56', 'Executive Vice President'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp57@hcl.com', '100200', '100363', 'SVP II', 'Infra grpapr57', 'Senior Vice President II'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp58@hcl.com', '100200', '100364', 'EVP', 'Infra grpapr58', 'Executive Vice President'),
+
+
+
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp113@hcl.com', '100200', '100365', 'GE', 'Infra grpapr113', 'Group Executive'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp114@hcl.com', '100200', '100366', 'ED', 'Infra grpapr114', 'Executive Director'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp115@hcl.com', '100200', '100367', 'GE', 'Infra grpapr115', 'Group Executive'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp116@hcl.com', '100200', '100368', 'ED', 'Infra grpapr116', 'Executive Director'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp117@hcl.com', '100200', '100369', 'GE', 'Infra grpapr117', 'Group Executive'),
+      ('C002:Information Technology - Infrastructure', 'Branch:Teller', 'infragrp118@hcl.com', '100200', '100370', 'ED', 'Infra grpapr118', 'Executive Director');
+
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[groupapprovermaster]
+     ([groupmail], [groupworkflowname], [groupid], [memotype], [employeeid], [sequenceid], [actions]) 
+      VALUES 
+     
+      ('eylicensegrp@hcl.com', 'infraworkflow1', 'EY License Team', 'Infra Requisition', '100347', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE'),
+      ('eylicensegrp@hcl.com', 'infraworkflow1', 'EY License Team', 'Infra Requisition', '100348', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE'),
+      ('eylicensegrp@hcl.com', 'infraworkflow1', 'EY License Team', 'Infra Requisition', '100349', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE'),
+      ('eylicensegrp@hcl.com', 'infraworkflow1', 'EY License Team', 'Infra Requisition', '100350', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE'),
+      ('eylicensegrp@hcl.com', 'infraworkflow1', 'EY License Team', 'Infra Requisition', '100351', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE'),
+      ('eylicensegrp@hcl.com', 'infraworkflow1', 'EY License Team', 'Infra Requisition', '100352', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE'),
+
+
+      ('hardwaregrp@hcl.com', 'infraworkflow1', 'Hardware Team', 'Infra Requisition', '100353', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK'),
+      ('hardwaregrp@hcl.com', 'infraworkflow1', 'Hardware Team', 'Infra Requisition', '100354', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK'),
+      ('hardwaregrp@hcl.com', 'infraworkflow1', 'Hardware Team', 'Infra Requisition', '100355', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK'),
+      ('hardwaregrp@hcl.com', 'infraworkflow1', 'Hardware Team', 'Infra Requisition', '100356', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK'),
+      ('hardwaregrp@hcl.com', 'infraworkflow1', 'Hardware Team', 'Infra Requisition', '100357', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK'),
+      ('hardwaregrp@hcl.com', 'infraworkflow1', 'Hardware Team', 'Infra Requisition', '100358', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK'),
+
+
+      ('hardwareprogrp@hcl.com', 'infraworkflow1', 'Hardware Provisioning Team', 'Infra Requisition', '100359', '5', 'ADDFYI##APPROVE##SAVE'),
+      ('hardwareprogrp@hcl.com', 'infraworkflow1', 'Hardware Provisioning Team', 'Infra Requisition', '100360', '5', 'ADDFYI##APPROVE##SAVE'),
+      ('hardwareprogrp@hcl.com', 'infraworkflow1', 'Hardware Provisioning Team', 'Infra Requisition', '100361', '5', 'ADDFYI##APPROVE##SAVE'),
+      ('hardwareprogrp@hcl.com', 'infraworkflow1', 'Hardware Provisioning Team', 'Infra Requisition', '100362', '5', 'ADDFYI##APPROVE##SAVE'),
+      ('hardwareprogrp@hcl.com', 'infraworkflow1', 'Hardware Provisioning Team', 'Infra Requisition', '100363', '5', 'ADDFYI##APPROVE##SAVE'),
+      ('hardwareprogrp@hcl.com', 'infraworkflow1', 'Hardware Provisioning Team', 'Infra Requisition', '100364', '5', 'ADDFYI##APPROVE##SAVE'),
+
+
+      ('dbteamgrp@hcl.com', 'infraworkflow1', 'DB Team', 'Infra Requisition', '100365', '11', 'ADDFYI##APPROVE'),
+      ('dbteamgrp@hcl.com', 'infraworkflow1', 'DB Team', 'Infra Requisition', '100366', '11', 'ADDFYI##APPROVE'),
+      ('dbteamgrp@hcl.com', 'infraworkflow1', 'DB Team', 'Infra Requisition', '100367', '11', 'ADDFYI##APPROVE'),
+      ('dbteamgrp@hcl.com', 'infraworkflow1', 'DB Team', 'Infra Requisition', '100368', '11', 'ADDFYI##APPROVE'),
+      ('dbteamgrp@hcl.com', 'infraworkflow1', 'DB Team', 'Infra Requisition', '100369', '11', 'ADDFYI##APPROVE'),
+      ('dbteamgrp@hcl.com', 'infraworkflow1', 'DB Team', 'Infra Requisition', '100370', '11', 'ADDFYI##APPROVE');
+
+
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[checkermaster]
+     ([groupmail], [groupid], [memotype], [employeeid]) 
+      VALUES 
+      
+
+      ('eylicensegrp@hcl.com', 'EY License Team', 'Infra Requisition', '100347'),
+      ('eylicensegrp@hcl.com', 'EY License Team', 'Infra Requisition', '100348'),
+      ('eylicensegrp@hcl.com', 'EY License Team', 'Infra Requisition', '100349'),
+      ('eylicensegrp@hcl.com', 'EY License Team', 'Infra Requisition', '100350'),
+      ('eylicensegrp@hcl.com', 'EY License Team', 'Infra Requisition', '100351'),
+      ('eylicensegrp@hcl.com', 'EY License Team', 'Infra Requisition', '100352'),
+
+      ('hardwaregrp@hcl.com', 'Hardware Team', 'Infra Requisition', '100353'),
+      ('hardwaregrp@hcl.com', 'Hardware Team', 'Infra Requisition', '100354'),
+      ('hardwaregrp@hcl.com', 'Hardware Team', 'Infra Requisition', '100355'),
+      ('hardwaregrp@hcl.com', 'Hardware Team', 'Infra Requisition', '100356'),
+      ('hardwaregrp@hcl.com', 'Hardware Team', 'Infra Requisition', '100357'),
+      ('hardwaregrp@hcl.com', 'Hardware Team', 'Infra Requisition', '100358'),
+
+      ('hardwareprogrp@hcl.com', 'Hardware Provisioning Team', 'Infra Requisition', '100359'),
+      ('hardwareprogrp@hcl.com', 'Hardware Provisioning Team', 'Infra Requisition', '100360'),
+      ('hardwareprogrp@hcl.com', 'Hardware Provisioning Team', 'Infra Requisition', '100361'),
+      ('hardwareprogrp@hcl.com', 'Hardware Provisioning Team', 'Infra Requisition', '100362'),
+      ('hardwareprogrp@hcl.com', 'Hardware Provisioning Team', 'Infra Requisition', '100363'),
+      ('hardwareprogrp@hcl.com', 'Hardware Provisioning Team', 'Infra Requisition', '100364'),
+
+      ('dbteamgrp@hcl.com', 'DB Team', 'Infra Requisition', '100365'),
+      ('dbteamgrp@hcl.com', 'DB Team', 'Infra Requisition', '100366'),
+      ('dbteamgrp@hcl.com', 'DB Team', 'Infra Requisition', '100367'),
+      ('dbteamgrp@hcl.com', 'DB Team', 'Infra Requisition', '100368'),
+      ('dbteamgrp@hcl.com', 'DB Team', 'Infra Requisition', '100369'),
+      ('dbteamgrp@hcl.com', 'DB Team', 'Infra Requisition', '100370');
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[memotype] (
+    [Id]         INT           CONSTRAINT [DEFAULT_memotype_Id] DEFAULT ((0)) NULL,
+    [memoname]   VARCHAR (50)  NOT NULL,
+    [submemoref] VARCHAR (100) NULL,
+    [createdat]  DATETIME      DEFAULT (getdate()) NULL,
+    [updatedat]  DATETIME      DEFAULT (getdate()) NULL,
+    [sortorder]  INT           DEFAULT ((0)) NOT NULL,
+    CONSTRAINT [PK_memotype] PRIMARY KEY CLUSTERED ([memoname] ASC)
+);
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[reportmemotypes] (
+    [Id]         INT          IDENTITY (1, 1) NOT NULL,
+    [reportid]   INT          NOT NULL,
+    [memoname]   VARCHAR (50) NOT NULL,
+    [memotypeid] INT          NOT NULL,
+    [createdat]  DATETIME     DEFAULT (getdate()) NOT NULL,
+    [updatedat]  DATETIME     DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([memoname]) REFERENCES [oas].[memotype] ([memoname]),
+    FOREIGN KEY ([reportid]) REFERENCES [oas].[reportaccess] ([reportid]) ON DELETE CASCADE
+);
+
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[submemotype] (
+    [id]        INT          IDENTITY (1, 1) NOT NULL,
+    [memoname]  VARCHAR (50) NULL,
+    [memoid]    INT          NOT NULL,
+    [createdat] DATETIME     DEFAULT (getdate()) NULL,
+    [updatedat] DATETIME     DEFAULT (getdate()) NULL,
+    CONSTRAINT [pk_submemo] PRIMARY KEY CLUSTERED ([id] ASC)
+);
+
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[reportaccess] (
+    [reportid]   INT           IDENTITY (1, 1) NOT NULL,
+    [reportname] VARCHAR (500) NOT NULL,
+    [createdat]  DATETIME      DEFAULT (getdate()) NOT NULL,
+    [updatedat]  DATETIME      DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([reportid] ASC)
+);
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[reportspoc] (
+    [Id]        INT            IDENTITY (1, 1) NOT NULL,
+    [reportid]  INT            NOT NULL,
+    [spocid]    INT            NOT NULL,
+    [spocname]  VARCHAR (1024) NULL,
+    [createdat] DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat] DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([reportid]) REFERENCES [oas].[reportaccess] ([reportid]) ON DELETE CASCADE
+);
+
+DROP TABLE [oas].[reportspoc];
+
+
+CREATE TABLE [oas].[reportspoc] (
+    [Id]           INT            IDENTITY (1, 1) NOT NULL,
+    [reportid]     INT            NOT NULL,
+    [employeeid]   INT            NOT NULL,
+    [employeename] VARCHAR (1024) NULL,
+    [createdat]    DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat]    DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([reportid]) REFERENCES [oas].[reportmaster] ([Id]) ON DELETE CASCADE
+);
+
+
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[reportdepartment] (
+    [Id]           INT      IDENTITY (1, 1) NOT NULL,
+    [reportid]     INT      NOT NULL,
+    [departmentid] INT      NOT NULL,
+    [createdat]    DATETIME DEFAULT (getdate()) NOT NULL,
+    [updatedat]    DATETIME DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([departmentid]) REFERENCES [oas].[department] ([Id]),
+    FOREIGN KEY ([reportid]) REFERENCES [oas].[reportaccess] ([reportid]) ON DELETE CASCADE
+);
+
+
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[reportspoc]
+     ([reportid], [employeeid], [employeename]) 
+      VALUES 
+      ('1', '100203', 'Sriram There/HR'),
+      ('2', '100202', 'Pavithra/OFS'),
+      ('3', '100201', 'Manisha/OFS'),
+      ('4', '100200', 'Ram M/MGR'),
+      ('2', '100203', 'Sriram There/HR'),
+      ('3', '100202', 'Pavithra/OFS'),
+      ('5', '100203', 'Sriram There/HR'),
+      ('6', '100203', 'Sriram There/HR'),
+      ('7', '100203', 'Sriram There/HR'),
+      ('8', '100203', 'Sriram There/HR'),
+      ('9', '100203', 'Sriram There/HR'),
+      ('10', '100203', 'Sriram There/HR'),
+      ('11', '100203', 'Sriram There/HR'),
+      ('5', '100202', 'Pavithra/OFS'),
+      ('6', '100202', 'Pavithra/OFS'),
+      ('7', '100202', 'Pavithra/OFS'),
+      ('8', '100202', 'Pavithra/OFS'),
+      ('9', '100202', 'Pavithra/OFS'),
+      ('10', '100202', 'Pavithra/OFS'),
+      ('11', '100202', 'Pavithra/OFS'),
+      ('12', '100200', 'Ram Maringanti/MGR'),
+      ('12', '100201', 'Manisha Kadali/OFR_Sales_I'),
+      ('13', '100200', 'Ram Maringanti/MGR'),
+      ('13', '100201', 'Manisha Kadali/OFR_Sales_I'),
+      ('14', '100200', 'Ram Maringanti/MGR'),
+      ('14', '100201', 'Manisha Kadali/OFR_Sales_I'),
+      ('15', '100290', 'Team2Dev/VP');
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[reportmaster] (
+    [Id]             INT            IDENTITY (1, 1) NOT NULL,
+    [reportname]     VARCHAR (500)  NOT NULL,
+    [memotype]       VARCHAR (16)   NULL,
+    [memoid]         INT            NULL,
+    [memoname]       VARCHAR (50)   NULL,
+    [departmentid]   INT            NULL,
+    [departmentname] VARCHAR (1024) NULL,
+    [createdat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[reportmaster] (
+    [Id]             INT            IDENTITY (1, 1) NOT NULL,
+    [reportname]     VARCHAR (500)  NOT NULL,
+    [memotype]       VARCHAR (16)   NULL,
+    [memoid]         INT            NULL,
+    [memoname]       VARCHAR (50)   NULL,
+    [departmentid]   INT            NULL,
+    [departmentname] VARCHAR (1024) NULL,
+    [createdat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    [updatedat]      DATETIME       DEFAULT (getdate()) NOT NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[reportmaster]
+     ([memoname], [reportname], [departmentname], [memoid], [departmentid], [memotype]) 
+      VALUES 
+      ('All', 'Admin', 'All', '0', '0', 'OAS'),
+      ('Non - Financial', 'Admin_IT', 'C002:Information Technology', '1', '1', 'OAS'),
+      ('Non - Financial', 'Admin_All', 'All', '1', '0', 'OAS'),
+      ('Non - Financial', 'Admin_ServiceRecovery', 'C002:Service Recovery', '1', '28', 'OAS'),
+      ('CBO Monitoring', 'CBO Admin', 'All', '8', '0', 'CBO'),
+      ('CBO Monitoring', 'CBO Admin', 'S1634:Corporate Banking Branch (CBB), Hyderabad', '8', '10', 'CBO'),
+      ('CBO Monitoring', 'CBO Admin', 'S1541:Corporate Banking Branch (CBB), Bangalore', '8', '12', 'CBO'),
+      (NULL, 'CRES', 'C002:Corporate Real Estate Services (CRES)', NULL, '27', NULL),
+      ('Deviation', 'Deviation', NULL, '17', NULL, 'OAS'),
+      (NULL, 'IO', NULL, NULL, NULL, NULL),
+      ('Infra Requisition', 'Infra', NULL, '9', NULL, 'OAS'),
+      ('Non - Financial', 'Admin', '', '1', NULL, 'OAS'),
+      ('Non - Financial', 'Admin', '', '1', NULL, 'OAS'),
+      ('CBO Monitoring', 'Admin', 'W1530:Corporate Banking Branch (CBB), Ahmedabad', '8', '7', 'CBO');
+/*********************************************************************************************************************/
+
+INSERT INTO [oas].[masterdata]
+     ([categoryname], [type], [categoryvalue], [categoryid], [isskipped]) 
+      VALUES 
+      ('financial_submemo', NULL, 'hi', '10AECBD9-1B2D-4C80-BC75-2EA5C2C373B9', '-1'),
+      ('financial_submemo1', NULL, 'Hello World', '95AA363F-D88D-46C0-853F-3BD00AAB369E', '0'),
+      ('IOUsers', NULL, '100201', 'A32B7783-0672-44F2-AF67-AFEEBF9BE6CA', '0'),
+      ('IOUsers', NULL, '100202', '6D9DE5E2-10C7-456D-855E-4DA934A3F915', '0'),
+      ('IOUsers', NULL, '100203', '6D6883B8-C535-4AA8-9657-4D971CE08485', '0');
+
+/*******************************************7th July 2025**************************************************************************/
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[getGroupApproversByMemotype]
+    @selectedmemotype NVARCHAR(50),
+    @selectedGroupWorkflowName NVARCHAR(255),
+    @selectedGroupid NVARCHAR(255)
+    
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF (@selectedmemotype IS NULL OR LTRIM(RTRIM(@selectedmemotype)) = '')
+        BEGIN
+        /*
+            SELECT DISTINCT gm.groupid, gm.groupworkflowname, gm.memotype, gm.sequenceid, gm.groupmail, cm.employeeid,  gm.actions
+            FROM [oas].[groupapprovermaster] AS gm, [oas].[checkermaster] AS cm 
+            WHERE  gm.groupid = cm.groupid AND gm.memotype = cm.memotype 
+        */
+
+        SELECT * FROM [oas].[getAllGroupApprovers]
+
+        END
+    ELSE
+        BEGIN
+            DECLARE @workflowname NVARCHAR(MAX);
+            SET @workflowname = '';
+
+            -- Determine the workflow name
+            IF (@selectedGroupWorkflowName IS NULL OR LTRIM(RTRIM(@selectedGroupWorkflowName)) = '')
+                BEGIN
+                /*
+                    SELECT TOP 1 @workflowname = groupworkflowname
+                    FROM [oas].[groupapprovermaster]
+                    WHERE memotype = @selectedmemotype
+                    ORDER BY createdat DESC;
+                */
+
+                SELECT TOP 1 @workflowname = groupworkflowname 
+                FROM [oas].[getAllGroupApprovers] 
+                WHERE memotype = @selectedmemotype
+                ORDER BY createdat DESC;
+
+                END
+            ELSE
+                BEGIN
+                    SET @workflowname = @selectedGroupWorkflowName;
+                END
+            
+                IF (@selectedGroupid IS NULL OR LTRIM(RTRIM(@selectedGroupid)) = '')
+                    BEGIN
+                    /*
+                        SELECT DISTINCT gm.groupid, gm.groupworkflowname, gm.memotype, gm.sequenceid, gm.groupmail, cm.employeeid,  gm.actions
+                        FROM [oas].[groupapprovermaster] AS gm, [oas].[checkermaster] AS cm 
+                        WHERE gm.groupworkflowname = @workflowname AND gm.groupid = cm.groupid AND gm.memotype = cm.memotype AND gm.memotype = @selectedmemotype
+                    */
+
+                    SELECT * FROM [oas].[getAllGroupApprovers] 
+                    WHERE groupworkflowname = @workflowname AND memotype = @selectedmemotype
+
+
+                    END
+                ELSE
+                    BEGIN
+                    /*
+                        SELECT DISTINCT gm.groupid, gm.groupworkflowname, gm.memotype, gm.sequenceid, gm.groupmail, cm.employeeid,  gm.actions
+                        FROM [oas].[groupapprovermaster] AS gm, [oas].[checkermaster] AS cm 
+                        WHERE gm.groupworkflowname = @workflowname AND gm.groupid = cm.groupid AND  gm.groupid = @selectedGroupid AND gm.memotype = cm.memotype AND gm.memotype = @selectedmemotype
+                    */
+
+                    SELECT * FROM [oas].[getAllGroupApprovers] 
+                    WHERE groupworkflowname = @workflowname AND groupid = @selectedGroupid AND memotype = @selectedmemotype
+
+                    END
+                
+        END
+
+END
+GO
+
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE VIEW [oas].[getAllGroupApprovers] AS 
+
+SELECT DISTINCT gm.groupid, gm.groupworkflowname,  gm.memotype, gm.sequenceid, gm.groupmail, cm.employeeid,  gm.actions, gm.createdat, gm.updatedat
+            FROM [oas].[groupapprovermaster] AS gm, [oas].[checkermaster] AS cm 
+            WHERE  gm.groupid = cm.groupid AND gm.memotype = cm.memotype
+
+
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER VIEW [oas].[groupapproverpendinglist] AS
+SELECT request.*, groupmaster.employeeid
+FROM [oas].[request] AS request
+/*
+JOIN [oas].[groupapprovermaster] AS groupmaster */
+JOIN [oas].[getAllGroupApprovers] AS groupmaster
+    ON request.currentusername = groupmaster.groupid
+WHERE request.[status] != 4 
+  AND request.currentuserstatus = 4 
+  AND request.requesttype = 'request'
+GO
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[groupapprovermaster] (
+    [Id]                INT           IDENTITY (1, 1) NOT NULL,
+    [memotype]          VARCHAR (50)  NULL,
+    [groupid]           VARCHAR (255) NULL,
+    [employeeid]        VARCHAR (50)  NULL,
+    [sequenceid]        INT           NULL,
+    [actions]           VARCHAR (255) NULL,
+    [groupmail]         VARCHAR (255) NULL,
+    [createdat]         DATETIME2 (7) CONSTRAINT [DEFAULT_groupapprovermaster_createdat] DEFAULT (getdate()) NULL,
+    [updatedat]         DATETIME2 (7) CONSTRAINT [DEFAULT_groupapprovermaster_updatedat] DEFAULT (getdate()) NULL,
+    [groupworkflowname] VARCHAR (255) NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC)
+);
+
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+CREATE PROCEDURE [oas].[addMutlipleFYIs]
+    @inputArrayObj NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    BEGIN TRY
+        BEGIN TRANSACTION;
+
+    DECLARE @fyiid INT;
+
+    INSERT INTO [oas].[fyi] ( fromid,fromname,requestid,remarks, ip, createdat, updatedat)
+    SELECT  [fromid], [fromname], [requestid], [remarks], [ip], [createdat], [updatedat]
+    FROM OPENJSON(@inputArrayObj, '$.fyi')
+    WITH (
+        
+        fromid INT,
+        fromname NVARCHAR(255),
+        requestid INT,
+        remarks NVARCHAR(MAX),
+        ip NVARCHAR (50),
+        createdat  DATETIME,
+        updatedat  DATETIME
+    );
+
+    SET @fyiid = SCOPE_IDENTITY();
+
+    INSERT INTO [oas].[fyiperson] ( toid,toname,deptid,deptname, fyiid, requestid, createdat, updatedat)
+    SELECT  [toid], [toname], [deptid], [deptname], @fyiid, [requestid], [createdat], [updatedat]
+    FROM OPENJSON(@inputArrayObj, '$.fyiperson')
+    WITH (
+        
+        toid NVARCHAR(100),
+        toname NVARCHAR(100),
+        deptid NVARCHAR(100),
+        deptname NVARCHAR(100),
+        requestid INT,
+        createdat  DATETIME,
+        updatedat  DATETIME
+    );
+
+    COMMIT;
+    END TRY
+    BEGIN CATCH
+        ROLLBACK;
+        THROW;
+    END CATCH
+
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+DELETE FROM [oas].[usersaccessmaster];
+
+INSERT INTO [oas].[usersaccessmaster]
+     ([departmentname], [type], [employeeid]) 
+      VALUES 
+      (NULL, 'Axis Messenger Users', '100215'),
+      (NULL, 'Axis Messenger Users', '100216'),
+      (NULL, 'Axis Messenger Users', '100217'),
+      (NULL, 'Axis Messenger Users', '100218'),
+      (NULL, 'Axis Messenger Users', '100219'),
+      (NULL, 'Axis Messenger Users', '100220'),
+
+      (NULL, 'Axis Messenger Users', '100221'),
+      (NULL, 'Axis Messenger Users', '100222'),
+      (NULL, 'Axis Messenger Users', '100223'),
+
+      (NULL, 'Axis Messenger Users', '100224'),
+      (NULL, 'Axis Messenger Users', '100225'),
+      (NULL, 'Axis Messenger Users', '100226'),
+
+      (NULL, 'Axis Messenger Users', '100227'),
+      (NULL, 'Axis Messenger Users', '100228'),
+      (NULL, 'Axis Messenger Users', '100229'),
+      (NULL, 'Axis Messenger Users', '100230');
+
+
+/*********************************************************************************************************************/
+/*********************************************************************************************************************/
+/*********************************************************************************************************************/
+/*********************************************************************************************************************/
+/*********************************************************************************************************************/
+/*********************************************************************************************************************/
+/*********************************************************************************************************************/
+/*********************************************************************************************************************/
+
+
+
+
+
+
