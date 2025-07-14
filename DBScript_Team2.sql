@@ -3566,10 +3566,946 @@ INSERT INTO [oas].[usersaccessmaster]
       (NULL, 'Axis Messenger Users', '100227'),
       (NULL, 'Axis Messenger Users', '100228'),
       (NULL, 'Axis Messenger Users', '100229'),
-      (NULL, 'Axis Messenger Users', '100230');
+      (NULL, 'Axis Messenger Users', '100230'),
+      (NULL, 'Axis Messenger Users', '100200'),
+
+      (NULL, 'Axis Messenger Users', '100324'),
+      (NULL, 'Axis Messenger Users', '100325'),
+      (NULL, 'Axis Messenger Users', '100326'),
+      (NULL, 'Axis Messenger Users', '100290');
 
 
 /*********************************************************************************************************************/
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+/* JOB Schedular - resetting the remaining quota with actual quota on 1st day of every month */
+
+CREATE PROCEDURE [oas].[resetAxisMessengerQuota]
+   
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    UPDATE [oas].[departmentvertical]
+    SET remainingquota = quota 
+
+
+END
+GO
+
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ 
+ALTER FUNCTION [oas].[getcount]
+(
+    @input VARCHAR(255)
+)
+RETURNS @result TABLE (functionality varchar(20), count INT)
+AS
+BEGIN
+ 
+    DECLARE @fyicount INT = 0
+    DECLARE @upcomingcount INT = 0
+    DECLARE @pendingcount INT = 0
+    DECLARE @querycount INT = 0
+    DECLARE @pendinggroupapproverscount INT = 0
+ 
+    select @fyicount=count(*) from oas.fyilist where toid=@input
+    select @querycount=count(*) from oas.querylist where currentuser=@input
+    select @pendingcount=count(*) from oas.request where currentuser=@input and status in (1,9,71) and currentuserstatus!=4
+    select @upcomingcount=count(*) from oas.upcominglist where approvarid=@input
+    /*select @pendinggroupapproverscount=count(*) from oas.groupapproverpendinglist where employeeid = @input*/
+    select @pendinggroupapproverscount=count(distinct axisrequestid) from oas.groupapproverpendinglist where employeeid = @input
+ 
+    INSERT INTO @result
+    VALUES ('Pending',@pendingcount+@pendinggroupapproverscount);
+    INSERT INTO @result
+    VALUES ('Upcoming',@upcomingcount);
+    INSERT INTO @result
+    VALUES ('Queried',@querycount);
+    INSERT INTO @result
+    VALUES ('FYI',@fyicount);
+ 
+    RETURN
+END
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[getsequenceapprovers]
+    @selectedmemotype NVARCHAR(50),
+    @employeeIdorName NVARCHAR(500),
+    @departmentName NVARCHAR(500)
+
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    DECLARE @gradecodes NVARCHAR(MAX);
+    SET @gradecodes = '';
+    
+    -- Assign gradecodes based on selected memotype
+    IF (@selectedmemotype = 'Infra Requisition')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+    ELSE IF (@selectedmemotype = 'User Access Form')
+    BEGIN
+        SET @gradecodes = 'VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'End User License')
+    BEGIN
+        SET @gradecodes = '';
+    END
+
+    ELSE IF (@selectedmemotype = 'Cloud Portal Access')
+    BEGIN
+        SET @gradecodes = 'AVP,DVP,VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'Dev Ops Tool Access')
+    BEGIN
+        SET @gradecodes = 'AVP,DVP,VP, SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'Server License')
+    BEGIN
+        SET @gradecodes = 'SVP I, SVP II, EVP, P, GE, ED, DMD, MD&CEO';
+    END
+
+    ELSE IF (@selectedmemotype = 'Deviation')
+    BEGIN
+        SET @gradecodes = 'InfoSecFYI';
+    END
+
+    IF(@selectedmemotype = 'Deviation')
+        BEGIN
+            SELECT * 
+            FROM [oas].[user_view] 
+            WHERE 
+                EMPLOYEE_NUMBER NOT IN 
+                (
+                    SELECT [employeeid] 
+                    FROM [oas].[checkermaster]
+                    WHERE memotype = @selectedmemotype AND groupid = @gradecodes
+                    
+                )
+                AND (
+                     @employeeIdorName IS NULL OR @employeeIdorName = '' 
+                    OR EMPLOYEE_NUMBER LIKE '%' + @employeeIdorName + '%' OR  Display_Name LIKE '%' + @employeeIdorName + '%'
+                )
+                
+                AND (
+                    @departmentName IS NULL OR @departmentName = '' 
+                    OR Department LIKE '%' + @departmentName + '%'
+                )
+        END
+    
+    ELSE
+        BEGIN
+        -- Select eligible employees
+            SELECT * 
+            FROM [oas].[user_view] 
+            WHERE 
+                (
+                    @gradecodes = '' OR
+                    Grade_Code IN (SELECT LTRIM(RTRIM(value)) FROM STRING_SPLIT(@gradecodes, ','))
+                )
+                AND (
+                     @employeeIdorName IS NULL OR @employeeIdorName = '' 
+                    OR EMPLOYEE_NUMBER LIKE '%' + @employeeIdorName + '%' OR  Display_Name LIKE '%' + @employeeIdorName + '%'
+                )
+                
+                AND (
+                    @departmentName IS NULL OR @departmentName = '' 
+                    OR Department LIKE '%' + @departmentName + '%'
+                )           
+                
+
+                AND EMPLOYEE_NUMBER NOT IN 
+                (
+                    SELECT [employeeid] 
+                    FROM [oas].[checkermaster]
+                    WHERE memotype = @selectedmemotype
+                )
+        END
+END
+GO
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[checkermaster]
+ADD [modifiedby]   VARCHAR (255)   NULL;
+
+ALTER TABLE [oas].[coremaster]
+ADD [modifiedby]   VARCHAR (255)   NULL;
+
+ALTER TABLE [oas].[departmentvertical]
+ADD [modifiedby]   VARCHAR (255)   NULL;
+
+ALTER TABLE [oas].[groupapprovermaster]
+ADD [modifiedby]   VARCHAR (255)   NULL;
+
+ALTER TABLE [oas].[infratemplatedetails]
+ADD [modifiedby]   VARCHAR (255)   NULL;
+
+ALTER TABLE [oas].[masterdata]
+ADD [modifiedby]   VARCHAR (255)   NULL;
+
+ALTER TABLE [oas].[usersaccessmaster]
+ADD [modifiedby]   VARCHAR (255)   NULL;
+/*********************************************************************************************************************/
+
+
+INSERT INTO [oas].[checkermaster]
+     ([groupid],  [memotype], [employeeid]) 
+      VALUES 
+      
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100290'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100200'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100201'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100323'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100322'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100334'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100335'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100333'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100332'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100328'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100329'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100324'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100325'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100330'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100331'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100205'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100206'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100332'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100328'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100329'),
+      ( 'Axis Messenger Admin', 'Axis Messenger', '100324');
+
+/********************************************11th July 2025 *************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+ALTER PROCEDURE [oas].[checkermasterMultipleInsert]
+    @inputArrayObj NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO [oas].[checkermaster] ( groupid,employeeid,memotype, modifiedby)
+    SELECT  [groupid], [employeeid], [memotype], [modifiedby]
+    FROM OPENJSON(@inputArrayObj)
+    WITH (
+        
+        groupid NVARCHAR(255),
+        employeeid NVARCHAR(50),
+        memotype NVARCHAR(50),
+        modifiedby NVARCHAR(255)
+    );
+END
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[checkermasterUpdateInsert]
+    @selectedgroupid NVARCHAR(255),
+    @currentList NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Delete existing records matching  groupid
+    DELETE FROM [oas].[checkermaster]
+    WHERE  groupid = @selectedgroupid;
+
+    -- Insert new records from JSON array
+    INSERT INTO [oas].[checkermaster] 
+        (groupid, employeeid, memotype, modifiedby)
+    SELECT [groupid], [employeeid], [memotype], [modifiedby]
+    FROM OPENJSON(@currentList)
+    WITH (
+        
+        groupid NVARCHAR(255),
+        employeeid NVARCHAR(50),
+        memotype NVARCHAR(50),
+        modifiedby NVARCHAR(255)
+    );
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[DepartmentVerticalMultiInsert]
+    @inputArrayObj NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO [oas].[departmentvertical] 
+    ([deptid] ,[deptkey] ,[deptname] ,[deptapprover] ,[quota] ,[remainingquota] ,[designation], modifiedby)
+    SELECT [deptid] ,[deptkey] ,[deptname] ,[deptapprover] ,[quota] ,[remainingquota] ,[designation], [modifiedby]
+    FROM OPENJSON(@inputArrayObj)
+    WITH (
+        [deptid]                 VARCHAR (50) , 
+        [deptkey]              VARCHAR (50) ,
+        [deptname]          VARCHAR (255) ,
+        [deptapprover]    VARCHAR (255) ,
+        [quota]                   INT ,
+        [remainingquota] INT,
+        [designation]         VARCHAR (255),
+        [modifiedby] NVARCHAR(255)
+    );
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[DepartmentVerticalUpdateInsert]
+    @selecteddeptid VARCHAR(50),
+    @selecteddeptkey VARCHAR(255),
+    @currentList NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+     -- Delete existing records matching deptid and groupid
+    DELETE FROM [oas].[departmentvertical]
+    WHERE deptid = @selecteddeptid AND deptkey = @selecteddeptkey;
+
+    -- Insert new records from JSON array
+    INSERT INTO [oas].[departmentvertical] 
+    ([deptid] ,[deptkey] ,[deptname] ,[deptapprover] ,[quota] ,[remainingquota] ,[designation], [modifiedby])
+    SELECT [deptid] ,[deptkey] ,[deptname] ,[deptapprover] ,[quota] ,[remainingquota] ,[designation], [modifiedby]
+    FROM OPENJSON(@currentList)
+    WITH (
+        [deptid]                 VARCHAR (50) , 
+        [deptkey]              VARCHAR (50) ,
+        [deptname]          VARCHAR (255) ,
+        [deptapprover]    VARCHAR (255) ,
+        [quota]                   INT ,
+        [remainingquota] INT,
+        [designation]         VARCHAR (255),
+        [modifiedby] NVARCHAR(255) 
+    );
+END
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+
+ALTER PROCEDURE [oas].[GroupApproversMasterMultipleInsert]
+    @inputArrayObj NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO [oas].[groupapprovermaster] (groupworkflowname,memotype, groupid,sequenceid, actions, groupmail,createdat,updatedat, modifiedby)
+    SELECT [groupworkflowname],[memotype], [groupid], [sequenceid], [actions],[groupmail],[createdat],[updatedat], [modifiedby]
+    FROM OPENJSON(@inputArrayObj)
+    WITH (
+        groupworkflowname NVARCHAR(255),
+        memotype NVARCHAR(50),
+        groupid NVARCHAR(255),
+        sequenceid INT,
+        actions NVARCHAR(255),
+        groupmail NVARCHAR(255),
+        createdat DATETIME2 (7),
+        updatedat DATETIME2 (7),
+        modifiedby NVARCHAR(255)
+    );
+END
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[GroupApproversMasterUpdateInsert]
+    @selectedmemotype NVARCHAR(50),
+    @selectedgroupid NVARCHAR(255),
+    @currentList NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    -- Delete existing records matching memotype and groupid
+    DELETE FROM [oas].[groupapprovermaster]
+    WHERE memotype = @selectedmemotype AND groupid = @selectedgroupid;
+
+    -- Insert new records from JSON array
+    INSERT INTO [oas].[groupapprovermaster] 
+        (memotype, groupid, employeeid, sequenceid, actions, groupmail, modifiedby)
+    SELECT [memotype], [groupid], [employeeid], [sequenceid], [actions],[groupmail], [modifiedby]
+    FROM OPENJSON(@currentList)
+    WITH (
+        memotype NVARCHAR(50),
+        groupid NVARCHAR(255),
+        employeeid NVARCHAR(50),
+        sequenceid INT,
+        actions NVARCHAR(255),
+        groupmail NVARCHAR(255),
+        modifiedby NVARCHAR(255)
+    );
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[UsersAccessMasterMultiInsert]
+    @useraccessList NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    INSERT INTO [oas].[usersaccessmaster] 
+    ([type] ,[employeeid], [modifiedby]  )
+    SELECT [type] ,[employeeid], [modifiedby]
+    FROM OPENJSON(@useraccessList)
+    WITH (
+        [type]         VARCHAR (50) ,
+        [employeeid]        VARCHAR (50),
+        [modifiedby] NVARCHAR(255) 
+    );
+END
+GO
+/*********************************************************************************************************************/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER VIEW [oas].[groupapprovedlist]
+AS
+SELECT 
+    request.Id,
+    request.initiatorid,
+    request.initiatorname,
+    request.requesttype,
+    request.subject,
+    request.memotypeid,
+    request.submemotypeid,
+    request.memoname,
+    request.submemoname,
+    request.initiatordept,
+    request.axisrequestid,
+    request.status,
+    request.ip,
+    request.currentuser,
+    request.currentuserstatus,
+    request.createdat,
+    request.updatedat,
+    request.assigneddate,
+    request.overallcompletiondate,
+    request.currentusername, 
+    g.approvarname,
+    g.approvarid,
+    g.status AS groupapproverstatus,
+    g.groupid,
+    g.isskipped
+FROM 
+    [oas].[request] 
+INNER JOIN 
+    [oas].[groupapprovers] g ON request.id = g.requestid
+WHERE 
+    g.status IN (4, 94)
+    AND request.requesttype = 'request'
+    AND request.status NOT IN (3, 4, 5, 12)
+
+UNION
+
+SELECT 
+    request.Id,
+    request.initiatorid,
+    request.initiatorname,
+    request.requesttype,
+    request.subject,
+    request.memotypeid,
+    request.submemotypeid,
+    request.memoname,
+    request.submemoname,
+    request.initiatordept,
+    request.axisrequestid,
+    request.status,
+    request.ip,
+    request.currentuser,
+    request.currentuserstatus,
+    request.createdat,
+    request.updatedat,
+    request.assigneddate,
+    request.overallcompletiondate,
+    request.currentusername, 
+    g.approvarname,
+    g.approvarid,
+    g.status AS groupapproverstatus,
+    g.groupid,
+    g.isskipped
+FROM 
+    [oas].[request] 
+INNER JOIN 
+    [oas].[groupapprovers] g ON request.id = g.requestid
+WHERE 
+    g.status IN (4, 94)
+    AND request.requesttype = 'request'
+    AND request.status = 4
+    AND request.updatedat >= DATEADD(DAY, -30, GETDATE())
+GO
+
+
+/*********************************************************************************************************************/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER VIEW [oas].[groupapproverpendinglist] AS
+SELECT request.*, groupmaster.employeeid
+FROM [oas].[request] AS request
+/*
+JOIN [oas].[groupapprovermaster] AS groupmaster */
+JOIN [oas].[getAllGroupApprovers] AS groupmaster
+    ON request.currentusername = groupmaster.groupid 
+WHERE request.[status] in (1,9,71)
+  AND request.currentuserstatus = 4 
+  AND request.requesttype = 'request'
+GO
+
+/***************************************************14th July 2024******************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+CREATE PROCEDURE [oas].[searchdepartment]
+    @departmentName NVARCHAR(1024),
+    @isCBO TINYINT
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    IF (@isCBO = 1)
+    BEGIN
+        SELECT * FROM oas.department WHERE (departmenttype IS NULL OR departmenttype = 'CBO Departments') AND departmentname LIKE '%' + @departmentName + '%';
+    END
+    ELSE 
+    BEGIN
+        SELECT * FROM oas.department WHERE (departmenttype IS NULL OR departmenttype <> 'CBO Departments') AND departmentname LIKE '%' + @departmentName + '%';
+    END
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE FUNCTION [oas].[cresreport]
+ 
+(
+ @deptname VARCHAR(255),
+ @fromdatep VARCHAR(30),-- 
+ @todatep VARCHAR(30)
+)
+ returns @result TABLE (
+    status varchar(50),
+    axisrequestid varchar(50),
+    initiatorname varchar(100),
+    initiatordept varchar(100),
+    memoname varchar(50),
+    subject text,
+    totalcapex varchar(50),
+    totalopex varchar(50),
+    dopcapex varchar(100),
+    dopopex varchar(100),
+    updatedat datetime,
+    action text,
+    actionby text
+    ) 
+as
+BEGIN
+
+    set @todatep = @todatep+' 23:59:58 '
+    set @fromdatep= @fromdatep+' 00:00:00'
+
+
+    insert into @result
+    select (select [description]
+        from oas.[status]
+        where code=req.status) status, 
+        req.axisrequestid, 
+        req.initiatorname, 
+        req.initiatordept, 
+        req.memoname,
+        req.subject, 
+        (select capextotalamt
+        from oas.financial
+        where requestid=req.id ) totalcapex,
+        (select opextotalamt
+        from oas.financial
+        where requestid=req.id ) totalopex,
+        (select capexdelegation
+        from oas.financial
+        where requestid=req.id ) dopcapex,
+        (select opexdelegation
+        from oas.financial
+        where requestid=req.id ) dopopex,
+        req.updatedat,
+        (
+    SELECT STRING_AGG(a.[state],',')
+        from (
+select (select [description]
+                from oas.[status]
+                where code=fromstatus) state
+            from oas.history
+            where requestid=req.id
+) as a
+) action,
+        (select STRING_AGG(fromname,',')
+        from oas.history
+        where requestid=req.id) actionby
+
+    from oas.request req
+    where requesttype='request' and Cast( @fromdatep as datetime)<=req.updatedat and Cast( @todatep as datetime)>=req.updatedat
+        and initiatordept=@deptname
+    RETURN
+END;
+
+
+
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE FUNCTION [oas].[reportbydeptadmin]
+ 
+(
+ @deptname VARCHAR(255),
+ @fromdatep VARCHAR(30),-- 
+ @todatep VARCHAR(30)
+)
+ returns @result TABLE (
+    status varchar(50),
+    axisrequestid varchar(50),
+    initiatorname varchar(100),
+    initiatordept varchar(100),
+    memoname varchar(50),
+    subject text,
+    totalcapex varchar(50),
+    totalopex varchar(50),
+    dopcapex varchar(100),
+    dopopex varchar(100),
+    createdat datetime,
+    updatedat datetime
+   
+    ) 
+as
+BEGIN
+
+    set @todatep = @todatep+' 23:59:58 '
+    set @fromdatep= @fromdatep+' 00:00:00'
+
+
+    insert into @result
+    select (select [description]
+        from oas.[status]
+        where code=req.status) status, 
+        req.axisrequestid, 
+        req.initiatorname, 
+        req.initiatordept, 
+        req.memoname,
+        req.subject, 
+        (select capextotalamt
+        from oas.financial
+        where requestid=req.id ) totalcapex,
+        (select opextotalamt
+        from oas.financial
+        where requestid=req.id ) totalopex,
+        (select capexdelegation
+        from oas.financial
+        where requestid=req.id ) dopcapex,
+        (select opexdelegation
+        from oas.financial
+        where requestid=req.id ) dopopex,
+        req.createdat,
+        req.updatedat
+       
+
+    from oas.request req
+    where requesttype='request' and Cast( @fromdatep as datetime)<=req.updatedat and Cast( @todatep as datetime)>=req.updatedat
+        and initiatordept=@deptname
+    RETURN
+END;
+
+
+
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE FUNCTION [oas].[reportbyuseradmin]
+ 
+(
+ @user VARCHAR(255),
+ @fromdatep VARCHAR(30),-- 
+ @todatep VARCHAR(30)
+)
+ returns @result TABLE (
+    status varchar(50),
+    axisrequestid varchar(50),
+    initiatorname varchar(100),
+    initiatordept varchar(100),
+    memoname varchar(50),
+    subject text,
+    totalcapex varchar(50),
+    totalopex varchar(50),
+    dopcapex varchar(100),
+    dopopex varchar(100),
+    createdat datetime,
+    updatedat datetime
+   
+    ) 
+as
+BEGIN
+
+    set @todatep = @todatep+' 23:59:58 '
+    set @fromdatep= @fromdatep+' 00:00:00'
+
+
+    insert into @result
+    select (select [description]
+        from oas.[status]
+        where code=req.status) status, 
+        req.axisrequestid, 
+        req.initiatorname, 
+        req.initiatordept, 
+        req.memoname,
+        req.subject, 
+        (select capextotalamt
+        from oas.financial
+        where requestid=req.id ) totalcapex,
+        (select opextotalamt
+        from oas.financial
+        where requestid=req.id ) totalopex,
+        (select capexdelegation
+        from oas.financial
+        where requestid=req.id ) dopcapex,
+        (select opexdelegation
+        from oas.financial
+        where requestid=req.id ) dopopex,
+        req.createdat,
+        req.updatedat
+       
+
+    from oas.request req
+    where requesttype='request' and Cast( @fromdatep as datetime)<=req.updatedat and Cast( @todatep as datetime)>=req.updatedat
+        and initiatordept=@user
+    RETURN
+END;
+
+
+
+GO
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE FUNCTION [oas].[userreport]
+ 
+(
+ @loguser VARCHAR(255),
+ @fromdatep VARCHAR(30),-- 
+ @todatep VARCHAR(30)
+
+)
+ returns @result TABLE (
+
+    [Id] [int] NOT NULL,
+    [initiatorid] [int] NULL,
+    [initiatorname] [varchar](255) NULL,
+    [description] [text] NULL,
+    [initiatorremarks] [text] NULL,
+    [requesttype] [varchar](10) NULL,
+    [subject] [varchar](5000) NULL,
+    [memotypeid] [int] NULL,
+    [submemotypeid] [int] NULL,
+    [memoname] [varchar](255) NULL,
+    [submemoname] [varchar](255) NULL,
+    [initiatordept] [varchar](255) NULL,
+    [axisrequestid] [varchar](255) NULL,
+    [status] [int] NULL,
+    [ip] [varchar](50) NULL,
+    [currentuser] [varchar](255) NULL,
+    [currentuserstatus] [int] NULL,
+    [createdat] [datetime] NOT NULL,
+    [updatedat] [datetime] NOT NULL,
+    [assigneddate] [datetime] NULL,
+    [overallcompletiondate] [datetime] NULL,
+    [currentusername] [varchar](255) NULL,
+    flowtype varchar(10) ,
+    statusdesc varchar(100) 
+    ) 
+
+as
+BEGIN
+    declare @existscondition nvarchar(max)='';
+    declare @condition nvarchar(200)='';
+    declare  @temp TABLE ([Id] [int] NOT NULL,
+        workflow varchar(10),status int  );
+    set @todatep = @todatep+' 23:59:58 '
+    set @fromdatep= @fromdatep+' 00:00:00'
+
+
+    insert into @temp
+                    select id, 'workflow' as flowtype,status
+        from oas.request req
+        where initiatorid=@loguser and requesttype='request' and Cast( @fromdatep as datetime)<=req.updatedat and Cast( @todatep as datetime)>=req.updatedat
+    UNION
+        select req.id, 'workflow' as flowtype,status
+        from oas.request req
+        where  requesttype='request' and Cast( @fromdatep as datetime)<=req.updatedat and Cast( @todatep as datetime)>=req.updatedat
+            and exists(
+            select id
+            from oas.approvar app
+            where app.approvarid=@loguser and app.status in (4,5,90,94,91,1) and app.requestid=req.id)
+    UNION
+        select req.id, 'workflow' as flowtype,status
+        from oas.request req
+        where  requesttype='request' and Cast( @fromdatep as datetime)<=req.updatedat and Cast( @todatep as datetime)>=req.updatedat
+            and
+            exists(
+            select id
+            from oas.groupapprovers app
+            where app.approvarid=@loguser and app.status in (4,5,90,94,91,1) and app.requestid=req.id
+        )
+    UNION
+        select req.id, 'fyi' as flowtype,status
+        from oas.request req
+        where  requesttype='request'  and
+            Cast( @fromdatep as datetime)<=req.updatedat and Cast( @todatep as datetime)>=req.updatedat
+            and
+            exists(
+        select id
+            from oas.fyiperson fyi
+            where fyi.requestid=req.id and fyi.toid=@loguser)
+
+    insert into @result
+        ([Id]
+        ,[initiatorid]
+        ,[initiatorname]
+        ,[description]
+        ,[initiatorremarks]
+        ,[requesttype]
+        ,[subject]
+        ,[memotypeid]
+        ,[submemotypeid]
+        ,[memoname]
+        ,[submemoname]
+        ,[initiatordept]
+        ,[axisrequestid]
+        ,[status]
+        ,[ip]
+        ,[currentuser]
+        ,[currentuserstatus]
+        ,[createdat]
+        ,[updatedat]
+        ,[assigneddate]
+        ,[overallcompletiondate]
+        ,[currentusername],flowtype
+        ,statusdesc)
+    select req.*, t.workflow,(select [description] from oas.[status] where code=t.[status])
+    from oas.request req, @temp t
+    where req.Id=t.id
+    RETURN
+END;
+GO
+
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[reportspoc]
+DROP COLUMN spocid, spocname;
+
+
+ALTER TABLE [oas].[reportspoc]
+ADD [employeeid]         INT            NOT NULL,
+[employeename]       VARCHAR (1024) NULL,
+[employeedepartment] VARCHAR (1024) NULL;
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[status]
+    ADD [code] INT NULL;
+    
 /*********************************************************************************************************************/
 /*********************************************************************************************************************/
 /*********************************************************************************************************************/
@@ -3577,6 +4513,9 @@ INSERT INTO [oas].[usersaccessmaster]
 /*********************************************************************************************************************/
 /*********************************************************************************************************************/
 /*********************************************************************************************************************/
+/*********************************************************************************************************************/
+
+
 
 
 
