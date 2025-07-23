@@ -4505,16 +4505,357 @@ ADD [employeeid]         INT            NOT NULL,
 
 ALTER TABLE [oas].[status]
     ADD [code] INT NULL;
-    
-/*********************************************************************************************************************/
-/*********************************************************************************************************************/
-/*********************************************************************************************************************/
-/*********************************************************************************************************************/
-/*********************************************************************************************************************/
-/*********************************************************************************************************************/
-/*********************************************************************************************************************/
+
 /*********************************************************************************************************************/
 
+
+
+/****************************************[oas].[groupapprovermaster_14thJuly2025] Data Insert Query START****************************************************/
+DELETE FROM [oas].[groupapprovermaster];
+
+INSERT INTO [oas].[groupapprovermaster]
+     ([groupmail], [createdat], [groupworkflowname], [groupid], [modifiedby], [memotype], [employeeid], [sequenceid], [actions], [updatedat]) 
+      VALUES 
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Approver Team', NULL, 'Cloud Portal Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Approver Team', NULL, 'Cloud Portal Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Approver Team', NULL, 'Cloud Portal Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Approver Team', NULL, 'Cloud Portal Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Executor Team', NULL, 'Cloud Portal Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Executor Team', NULL, 'Cloud Portal Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Executor Team', NULL, 'Cloud Portal Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'cloudworkflow1', 'Cloud CoE Executor Team', NULL, 'Cloud Portal Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Approver', NULL, 'Dev Ops Tool Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Approver', NULL, 'Dev Ops Tool Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Approver', NULL, 'Dev Ops Tool Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Approver', NULL, 'Dev Ops Tool Access', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Executor', NULL, 'Dev Ops Tool Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Executor', NULL, 'Dev Ops Tool Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Executor', NULL, 'Dev Ops Tool Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'devopstoolaccessWorkflow1', 'Dev Ops Tool CoE Team Executor', NULL, 'Dev Ops Tool Access', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-09T23:30:12.75', 'axisworkflow1', 'DCC Team', NULL, 'Axis Messenger', '', '1', NULL, '2025-07-09T23:30:12.75'),
+      (NULL, '2025-07-09T23:30:12.75', 'axisworkflow1', 'DCC Team', NULL, 'Axis Messenger', '', '1', NULL, '2025-07-09T23:30:12.75'),
+      (NULL, '2025-07-09T23:30:12.75', 'axisworkflow1', 'DCC Team', NULL, 'Axis Messenger', '', '1', NULL, '2025-07-09T23:30:12.75'),
+      (NULL, '2025-07-09T23:30:12.75', 'axisworkflow1', 'Execution Team', NULL, 'Axis Messenger', '', '2', NULL, '2025-07-09T23:30:12.75'),
+      (NULL, '2025-07-09T23:30:12.75', 'axisworkflow1', 'Execution Team', NULL, 'Axis Messenger', '', '2', NULL, '2025-07-09T23:30:12.75'),
+      (NULL, '2025-07-09T23:30:12.75', 'axisworkflow1', 'Execution Team', NULL, 'Axis Messenger', '', '2', NULL, '2025-07-09T23:30:12.75'),
+      (NULL, '2025-07-11T00:30:32.96', 'useraccessWorkflow1', 'User Access Checker', NULL, 'User Access Form', '', '1', NULL, '2025-07-11T00:30:32.96'),
+      (NULL, '2025-07-11T00:30:32.96', 'useraccessWorkflow1', 'User Access Checker', NULL, 'User Access Form', '', '1', NULL, '2025-07-11T00:30:32.96'),
+      (NULL, '2025-07-11T00:30:32.96', 'useraccessWorkflow1', 'User Access Approver', NULL, 'User Access Form', '', '2', NULL, '2025-07-11T00:30:32.96'),
+      (NULL, '2025-07-11T00:30:32.96', 'useraccessWorkflow1', 'User Access Approver', NULL, 'User Access Form', '', '2', NULL, '2025-07-11T00:30:32.96'),
+      (NULL, '2025-07-11T00:30:32.96', 'useraccessWorkflow1', 'User Access Execution', NULL, 'User Access Form', '', '3', NULL, '2025-07-11T00:30:32.96'),
+      (NULL, '2025-07-11T00:30:32.96', 'useraccessWorkflow1', 'User Access Execution', NULL, 'User Access Form', '', '3', NULL, '2025-07-11T00:30:32.96'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'Head/DB/Middleware Team', NULL, 'Server License', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'Head/DB/Middleware Team', NULL, 'Server License', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'License Advisory Team', NULL, 'Server License', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'License Advisory Team', NULL, 'Server License', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'Procurement Team', NULL, 'Server License', '', '3', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'Procurement Team', NULL, 'Server License', '', '3', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'Infra Head/IT Architect Team', NULL, 'Server License', '', '4', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'Infra Head/IT Architect Team', NULL, 'Server License', '', '4', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'DB/Middleware/Server Team', NULL, 'Server License', '', '5', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'ServerLicenseWorkflow1', 'DB/Middleware/Server Team', NULL, 'Server License', '', '5', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'enduserworkflow1', 'MS License Checker', NULL, 'End User License', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'enduserworkflow1', 'MS License Checker', NULL, 'End User License', '', '1', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'enduserworkflow1', 'MS License Approver', NULL, 'End User License', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'enduserworkflow1', 'MS License Approver', NULL, 'End User License', '', '2', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'enduserworkflow1', 'MS License Team', NULL, 'End User License', '', '3', NULL, '2025-07-02T22:39:28.9066667'),
+      (NULL, '2025-07-02T22:39:28.9066667', 'enduserworkflow1', 'MS License Team', NULL, 'End User License', '', '3', NULL, '2025-07-02T22:39:28.9066667'),
+     
+      ('tabgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Tab Team', NULL, 'Infra Requisition', '', '1', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('tabgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Tab Team', NULL, 'Infra Requisition', '', '1', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('dbitmiddlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB/IT/Middleware', NULL, 'Infra Requisition', '', '2', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('dbitmiddlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB/IT/Middleware', NULL, 'Infra Requisition', '', '2', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('cmdbgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'CMDB Team', NULL, 'Infra Requisition', '', '6', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('cmdbgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'CMDB Team', NULL, 'Infra Requisition', '', '6', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('acrosgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Acros Team', NULL, 'Infra Requisition', '', '7', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('acrosgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Acros Team', NULL, 'Infra Requisition', '', '7', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('capmgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'CAPM Team', NULL, 'Infra Requisition', '', '8', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('capmgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'CAPM Team', NULL, 'Infra Requisition', '', '8', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dcsgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DCS Team', NULL, 'Infra Requisition', '', '9', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dcsgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DCS Team', NULL, 'Infra Requisition', '', '9', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('middlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Middleware Team', NULL, 'Infra Requisition', '', '10', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('middlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Middleware Team', NULL, 'Infra Requisition', '', '10', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('tabgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Tab Team', NULL, 'Infra Requisition', '', '1', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('tabgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Tab Team', NULL, 'Infra Requisition', '', '1', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('tabgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Tab Team', NULL, 'Infra Requisition', '', '1', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('tabgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Tab Team', NULL, 'Infra Requisition', '', '1', 'ALL', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('middlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Middleware Team', NULL, 'Infra Requisition', '', '10', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('middlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Middleware Team', NULL, 'Infra Requisition', '', '10', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('middlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Middleware Team', NULL, 'Infra Requisition', '', '10', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('middlewaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Middleware Team', NULL, 'Infra Requisition', '', '10', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('eylicensegrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'EY License Team', NULL, 'Infra Requisition', '', '3', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwaregrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Team', NULL, 'Infra Requisition', '', '4', 'ADDFYI##EXPORTPDF##APPROVE##ASKQUERY##SENDBACK', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('hardwareprogrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'Hardware Provisioning Team', NULL, 'Infra Requisition', '', '5', 'ADDFYI##APPROVE##SAVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333'),
+      ('dbteamgrp@hcl.com', '2025-07-04T06:19:00.9233333', 'infraworkflow1', 'DB Team', NULL, 'Infra Requisition', '', '11', 'ADDFYI##APPROVE', '2025-07-04T06:19:00.9233333');
+      
+/****************************************[oas].[groupapprovermaster_14thJuly2025] Data Insert Query END****************************************************/
+
+
+/*********************************************************************************************************************/
+
+
+update oas.Employee_Master_VOLT
+set Department = 'C002:Information Technology'
+where EMPLOYEE_NUMBER in (100271,100272,100273,100274,100275,100276,100277,100278,100279,100280,100281,100282,100283,100284,100285,100286,100287)
+
+
+/*********************************************************************************************************************/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[GroupApproversMasterUpdateInsert]
+    @selectedmemotype NVARCHAR(50),
+    @selectedGroupworkflowname NVARCHAR(255),
+    @currentList NVARCHAR(MAX)
+AS
+BEGIN
+    SET NOCOUNT ON;
+    
+    -- Delete existing records matching memotype and groupid
+    DELETE FROM [oas].[groupapprovermaster]
+    WHERE groupworkflowname = @selectedGroupworkflowname AND memotype = @selectedmemotype;
+    
+
+    -- Insert new records from JSON array
+    INSERT INTO [oas].[groupapprovermaster] 
+        (groupworkflowname,memotype, groupid,  sequenceid, actions, groupmail, [createdat],[updatedat], [modifiedby])
+    SELECT [groupworkflowname], [memotype], [groupid],  [sequenceid], [actions],[groupmail], [createdat],[updatedat], [modifiedby]
+    FROM OPENJSON(@currentList) 
+    WITH (
+
+        groupworkflowname NVARCHAR(255),
+        memotype NVARCHAR(50),
+        groupid NVARCHAR(255),
+        sequenceid INT,
+        actions NVARCHAR(255),
+        groupmail NVARCHAR(255),
+        createdat DATETIME2 (7),
+        updatedat DATETIME2 (7),
+        modifiedby NVARCHAR(255)
+    );
+    
+    
+END
+GO
+
+
+/*********************************************************************************************************************/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER VIEW [oas].[getworkflowmasterdata] AS 
+
+SELECT 
+    gam.Id,
+    cm.employeeid,
+    gam.groupworkflowname,
+    gam.memotype,
+    gam.groupid,
+    gam.sequenceid,
+    COUNT(gam.groupid) AS workflowCount,
+    gam.actions,
+    gam.groupmail,
+    gam.createdat,
+    gam.updatedat,
+    gam.modifiedby
+FROM 
+    oas.groupapprovermaster AS gam
+JOIN 
+    oas.checkermaster AS cm
+    ON gam.groupid = cm.groupid AND gam.memotype = cm.memotype
+GROUP BY 
+    gam.Id,
+    gam.groupworkflowname,
+    gam.memotype,
+    gam.groupid,
+    gam.sequenceid,
+    gam.actions,
+    gam.groupmail,
+    gam.createdat,
+    gam.updatedat,
+    cm.employeeid,
+    gam.modifiedby
+
+
+GO
+
+
+/*********************************************************************************************************************/
+
+ALTER TABLE [oas].[memotype]
+ADD  [sortorder]  INT           DEFAULT ((0)) NOT NULL;
+
+/*********************************************************************************************************************/
+
+CREATE TABLE [oas].[groupapprovers] (
+    [Id]               INT           IDENTITY (1, 1) NOT NULL,
+    [approvarid]       INT           NULL,
+    [groupid]          VARCHAR (255) NULL,
+    [approvardeptid]   VARCHAR (255) NULL,
+    [sequenceid]       INT           NULL,
+    [approvardeptname] VARCHAR (255) NULL,
+    [approvarname]     VARCHAR (255) NULL,
+    [status]           INT           NULL,
+    [requestid]        INT           NULL,
+    [isskipped]        INT           NULL,
+    [createdat]        DATETIME      DEFAULT (getdate()) NOT NULL,
+    [updatedat]        DATETIME      DEFAULT (getdate()) NOT NULL,
+    [assigneddate]     DATETIME      NULL,
+    [completiondate]   DATETIME      NULL,
+    [Grade_Code]       NVARCHAR (50) NULL,
+    [domain]           NVARCHAR (50) NULL,
+    [email]            VARCHAR (500) NULL,
+    PRIMARY KEY CLUSTERED ([Id] ASC),
+    FOREIGN KEY ([requestid]) REFERENCES [oas].[request] ([Id]) ON DELETE CASCADE
+);
+
+
+GO
+CREATE NONCLUSTERED INDEX [idx_requestid]
+    ON [oas].[groupapprovers]([requestid] ASC);
+
+
+    
+/*********************************************************************************************************************/
+
+
+
+update oas.groupapprovermaster
+set groupmail = 'sreenathreddi.11@gmail.com'
+where groupid = 'User Access Checker'
+
+
+update oas.groupapprovermaster
+set groupmail = 'vijayakumar.thumula2@hcl.com'
+where groupid = 'User Access Approver'
+
+
+
+update oas.groupapprovermaster
+set groupmail = 'vijayakumar.thumula2@hcl.com'
+where groupid = 'User Access Execution'
+
+
+/*********************************************************************************************************************/
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[getGroupApproverRequestDetails]
+    @loguser NVARCHAR(500),
+    @reqid NVARCHAR(500)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT *  FROM [oas].[request] AS req, [oas].[getAllGroupApprovers] AS gm
+    WHERE req.Id = @reqid AND (req.currentusername = gm.groupid AND gm.employeeid = @loguser)
+      
+END
+GO
+
+
+
+
+
+/*********************************************************************************************************************/
+
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+ALTER PROCEDURE [oas].[getGroupApproverRequestDetails]
+    @loguser NVARCHAR(500),
+    @reqid NVARCHAR(500)
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+                        IF EXISTS (
+                            SELECT 1 
+                            FROM [oas].[request] AS req 
+                            JOIN [oas].[getAllGroupApprovers] AS gm 
+                                ON req.currentusername = gm.groupid
+                            WHERE req.Id = @reqid AND gm.employeeid = @loguser
+                        )
+                        BEGIN
+                            -- First case logic
+                            SELECT req.*, gm.* 
+                            FROM [oas].[request] req 
+                            JOIN [oas].[getAllGroupApprovers] gm 
+                                ON req.currentusername = gm.groupid
+                            WHERE req.Id = @reqid AND gm.employeeid = @loguser
+                        END
+                        ELSE
+                        BEGIN
+                            -- Second case logic
+                            SELECT req.*, ga.approvarid, 
+                                ga.status as groupapproverstatus, 
+                                ga.groupid,
+                                ga.approvarid, 
+                                ga.approvardeptid,
+                                ga.approvardeptname,
+                                ga.approvarname,
+                                ga.requestid,
+                                ga.isskipped,
+                                ga.completiondate,
+                                ga.Grade_Code,
+                                ga.domain,
+                                ga.email
+                            FROM [oas].[request] req, [oas].[getAllGroupApprovers] gm
+                            JOIN  [oas].[groupapprovers] AS ga 
+                                ON gm.groupid = ga.groupid AND ga.requestid = @reqid
+                            WHERE req.Id = @reqid AND gm.employeeid = @loguser
+
+                        END
+
+      
+END
+GO
+
+
+/*********************************************************************************************************************/
+
+/*********************************************************************************************************************/
 
 
 
